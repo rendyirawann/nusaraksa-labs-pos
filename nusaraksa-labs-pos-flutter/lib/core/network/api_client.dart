@@ -38,7 +38,8 @@ class ApiClient {
     );
 
     if (kDebugMode) {
-      _dio.interceptors.add(LogInterceptor(requestBody: false, responseBody: false));
+      // Header tidak dicatat agar token Bearer tidak muncul di konsol.
+      _dio.interceptors.add(LogInterceptor(requestHeader: false, responseHeader: false, requestBody: false, responseBody: false));
     }
   }
 
