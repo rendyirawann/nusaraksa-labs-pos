@@ -10,3 +10,14 @@ Artisan::command('inspire', function () {
 
 // Masa coba / langganan yang lewat ditandai kedaluwarsa setiap hari.
 Schedule::command('subscriptions:expire')->dailyAt('00:10')->withoutOverlapping()->onOneServer();
+
+// Seed hanya bila database masih kosong (dipakai start-dev.bat agar data tidak dobel).
+Artisan::command('db:seed-if-empty', function () {
+    if (\App\Models\User::query()->exists()) {
+        $this->info('Database sudah berisi pengguna, seed dilewati.');
+
+        return 0;
+    }
+
+    return $this->call('db:seed', ['--force' => true]);
+})->purpose('Jalankan db:seed hanya bila tabel users masih kosong');
