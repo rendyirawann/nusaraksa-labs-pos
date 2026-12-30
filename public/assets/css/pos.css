@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Nusaraksa Labs POS — lapisan tipis di atas Metronic.
+   Hanya mengganti warna brand dan beberapa komponen POS. Sengaja minim:
+   panel admin tetap Metronic, tidak didesain ulang.
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    --pos-laut: #0E6B66;
+    --pos-laut-dark: #0A4F4B;
+    --pos-laut-soft: #E3F0EE;
+    --pos-kunyit: #E3A72F;
+    --pos-paper: #F7F5F1;
+    --pos-ink: #1C1B19;
+    --pos-ink-2: #57534E;
+    --pos-muted: #8A857D;
+    --pos-line: #E7E3DC;
+
+    --bs-primary: var(--pos-laut);
+    --bs-primary-rgb: 14, 107, 102;
+    --bs-primary-active: var(--pos-laut-dark);
+    --bs-primary-light: var(--pos-laut-soft);
+    --bs-primary-inverse: #fff;
+    --bs-primary-clarity: rgba(14, 107, 102, .2);
+    --bs-text-primary: var(--pos-laut);
+    --bs-link-color: var(--pos-laut);
+    --bs-link-hover-color: var(--pos-laut-dark);
+    --bs-link-color-rgb: 14, 107, 102;
+    --bs-component-active-bg: var(--pos-laut);
+    --bs-component-hover-color: var(--pos-laut);
+    --bs-component-checked-bg: var(--pos-laut);
+    --bs-focus-ring-color: rgba(14, 107, 102, .25);
+}
+
+[data-bs-theme="dark"] {
+    --pos-laut-soft: #12302F;
+    --bs-primary: #2E9A93;
+    --bs-primary-rgb: 46, 154, 147;
+    --bs-primary-active: #3BB0A8;
+    --bs-primary-light: #12302F;
+    --bs-text-primary: #5CC2BA;
+    --bs-link-color: #5CC2BA;
+    --bs-component-active-bg: #2E9A93;
+    --bs-component-checked-bg: #2E9A93;
+}
+
+[data-bs-theme="light"] body.app-blank {
+    background-color: var(--pos-paper);
+}
+
+/* Avatar tanpa gradien. */
+.app-avatar { background: var(--bs-primary); }
+
+.pos-nav-heading {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--bs-gray-500);
+}
+
+/* Angka uang selalu lebar tetap agar kolom rapi. */
+.pos-money,
+.table td.text-end,
+.pos-num { font-variant-numeric: tabular-nums; }
+
+/* Banner konteks (Superadmin mengoperasikan toko, masa aktif habis). */
+.pos-context-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding: .55rem 1rem;
+    font-size: .925rem;
+    background: var(--pos-laut-soft);
+    color: var(--pos-ink);
+    border-bottom: 1px solid var(--pos-line);
+}
+
+.pos-context-bar--warn { background: #FBF1DC; }
+
+[data-bs-theme="dark"] .pos-context-bar { color: var(--bs-gray-800); border-color: rgba(255, 255, 255, .08); }
+[data-bs-theme="dark"] .pos-context-bar--warn { background: #3A2E12; }
+
+.pos-dot {
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--pos-kunyit);
+    flex: none;
+}
+
+/* Kartu statistik ringkas. */
+.pos-stat {
+    border: 1px solid var(--bs-gray-200);
+    border-radius: .85rem;
+    background: var(--bs-body-bg);
+    padding: 1rem 1.15rem;
+    height: 100%;
+}
+
+.pos-stat__label { color: var(--bs-gray-600); font-size: .9rem; }
+.pos-stat__value { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 600; color: var(--bs-gray-900); font-variant-numeric: tabular-nums; }
+.pos-stat__hint { color: var(--bs-gray-500); font-size: .85rem; }
+
+.pos-progress { height: .4rem; border-radius: 1rem; background: var(--bs-gray-200); overflow: hidden; }
+.pos-progress > span { display: block; height: 100%; background: var(--bs-primary); border-radius: inherit; }
+
+/* Select2 yang konsisten dengan form-control Metronic. */
+.select2-container .select2-search--dropdown .select2-search__field { border-radius: .5rem; }
+.select2-container--bootstrap5 .select2-dropdown { border-radius: .65rem; }
+
+/* Tabel di HP: tetap bisa digeser, tidak memotong kolom. */
+@media (max-width: 767.98px) {
+    .card .card-header { padding-inline: 1rem; }
+    .card .card-body { padding: 1rem; }
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter { text-align: start !important; }
+    .modal-dialog:not(.modal-fullscreen) { margin: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

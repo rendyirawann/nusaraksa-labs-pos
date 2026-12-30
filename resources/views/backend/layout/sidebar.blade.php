@@ -1,7 +1,7 @@
-{{-- Off-canvas navigation drawer. --}}
+{{-- Drawer navigasi (mobile & tablet). Item berasal dari App\Support\Navigation. --}}
+@php($navGroups = \App\Support\Navigation::for(auth()->user()))
 <aside id="kt_app_sidebar" class="d-flex flex-column" aria-label="Navigasi utama" aria-hidden="true">
 
-    <!--begin::Header-->
     <div class="d-flex align-items-center justify-content-between gap-2 px-5 pt-5 pb-4">
         <a href="{{ route('dashboard') }}" class="app-brand">
             <img src="{{ $brand['logo_url'] }}" alt="" class="app-brand__mark" width="34" height="34" />
@@ -15,145 +15,85 @@
             <i class="ki-outline ki-cross fs-2"></i>
         </button>
     </div>
-    <!--end::Header-->
 
     <div class="separator mx-5 mb-3"></div>
 
-    <!--begin::Menu-->
     <nav class="px-4 flex-column-fluid">
         <div class="menu menu-column menu-rounded menu-sub-indention menu-active-bg fw-semibold fs-6" data-kt-menu="true">
 
             <div class="menu-item">
                 <a class="menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                    <span class="menu-icon">
-                        <i class="ki-duotone ki-element-11 fs-3">
-                            <span class="path1"></span><span class="path2"></span>
-                            <span class="path3"></span><span class="path4"></span>
-                        </i>
-                    </span>
+                    <span class="menu-icon"><i class="ki-outline ki-element-11 fs-3"></i></span>
                     <span class="menu-title">Dashboard</span>
                 </a>
             </div>
 
-            @role('Superadmin|superadmin')
-                <div class="menu-item pt-5">
-                    <div class="menu-content">
-                        <span class="menu-heading fw-bold text-uppercase fs-7">Manajemen</span>
+            @foreach ($navGroups as $group)
+                <div class="menu-item pt-4">
+                    <div class="menu-content pb-1">
+                        <span class="pos-nav-heading">{{ $group['label'] }}</span>
                     </div>
                 </div>
-
-                <div data-kt-menu-trigger="click"
-                    class="menu-item menu-accordion {{ request()->is('admin/users*') || request()->is('admin/roles*') ? 'here show' : '' }}">
-                    <span class="menu-link">
-                        <span class="menu-icon">
-                            <i class="ki-duotone ki-people fs-3">
-                                <span class="path1"></span><span class="path2"></span><span class="path3"></span>
-                                <span class="path4"></span><span class="path5"></span>
-                            </i>
-                        </span>
-                        <span class="menu-title">User Management</span>
-                        <span class="menu-arrow"></span>
-                    </span>
-                    <div class="menu-sub menu-sub-accordion {{ request()->is('admin/users*') || request()->is('admin/roles*') ? 'show' : '' }}">
-                        <div class="menu-item">
-                            <a class="menu-link {{ request()->is('admin/users*') ? 'active' : '' }}" href="{{ route('users.index') }}">
-                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                                <span class="menu-title">Users</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a class="menu-link {{ request()->is('admin/roles*') ? 'active' : '' }}" href="{{ route('roles.index') }}">
-                                <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                                <span class="menu-title">Roles &amp; Permissions</span>
-                            </a>
-                        </div>
+                @foreach ($group['items'] as $item)
+                    <div class="menu-item">
+                        <a class="menu-link {{ request()->is($item['active']) ? 'active' : '' }}" href="{{ route($item['route']) }}">
+                            <span class="menu-icon"><i class="ki-outline {{ $item['icon'] }} fs-3"></i></span>
+                            <span class="menu-title">{{ $item['label'] }}</span>
+                        </a>
                     </div>
-                </div>
-            @endrole
+                @endforeach
+            @endforeach
 
-            <div class="menu-item pt-5">
-                <div class="menu-content">
-                    <span class="menu-heading fw-bold text-uppercase fs-7">Akun Saya</span>
+            <div class="menu-item pt-4">
+                <div class="menu-content pb-1">
+                    <span class="pos-nav-heading">Akun saya</span>
                 </div>
             </div>
 
             <div data-kt-menu-trigger="click"
                 class="menu-item menu-accordion {{ request()->is('admin/my-*') || request()->is('admin/mmy-*') ? 'here show' : '' }}">
                 <span class="menu-link">
-                    <span class="menu-icon">
-                        <i class="ki-duotone ki-profile-circle fs-3">
-                            <span class="path1"></span><span class="path2"></span><span class="path3"></span>
-                        </i>
-                    </span>
-                    <span class="menu-title">My Account</span>
+                    <span class="menu-icon"><i class="ki-outline ki-profile-circle fs-3"></i></span>
+                    <span class="menu-title">Akun & keamanan</span>
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion {{ request()->is('admin/my-*') || request()->is('admin/mmy-*') ? 'show' : '' }}">
                     <div class="menu-item">
                         <a class="menu-link {{ request()->routeIs('account.index') ? 'active' : '' }}" href="{{ route('account.index') }}">
                             <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                            <span class="menu-title">Overview</span>
+                            <span class="menu-title">Ringkasan</span>
                         </a>
                     </div>
                     <div class="menu-item">
                         <a class="menu-link {{ request()->is('admin/my-security*') ? 'active' : '' }}" href="{{ route('my-security.index') }}">
                             <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                            <span class="menu-title">Security</span>
+                            <span class="menu-title">Keamanan</span>
                         </a>
                     </div>
                     <div class="menu-item">
                         <a class="menu-link {{ request()->is('admin/my-activity*') ? 'active' : '' }}" href="{{ route('my-activity.index') }}">
                             <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                            <span class="menu-title">Activity</span>
+                            <span class="menu-title">Aktivitas</span>
                         </a>
                     </div>
                     <div class="menu-item">
                         <a class="menu-link {{ request()->is('admin/mmy-login-session*') ? 'active' : '' }}" href="{{ route('my-login-session.index') }}">
                             <span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
-                            <span class="menu-title">Login Sessions</span>
+                            <span class="menu-title">Sesi login</span>
                         </a>
                     </div>
                 </div>
             </div>
 
-            <div class="menu-item pt-5">
-                <div class="menu-content">
-                    <span class="menu-heading fw-bold text-uppercase fs-7">Sistem</span>
-                </div>
-            </div>
-
-            {{-- Visible to every role: Superadmin sees all entries, others
-                 only their own (enforced in LogActivityController). --}}
             <div class="menu-item">
                 <a class="menu-link {{ request()->is('admin/log-activity*') ? 'active' : '' }}" href="{{ route('log-activity.index') }}">
-                    <span class="menu-icon">
-                        <i class="ki-duotone ki-notepad fs-3">
-                            <span class="path1"></span><span class="path2"></span><span class="path3"></span>
-                            <span class="path4"></span><span class="path5"></span>
-                        </i>
-                    </span>
-                    <span class="menu-title">Log Aktivitas</span>
+                    <span class="menu-icon"><i class="ki-outline ki-notepad fs-3"></i></span>
+                    <span class="menu-title">Log aktivitas</span>
                 </a>
             </div>
-
-            @role('Superadmin|superadmin')
-
-                <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('settings.*') ? 'active' : '' }}" href="{{ route('settings.index') }}">
-                        <span class="menu-icon">
-                            <i class="ki-duotone ki-setting-2 fs-3"><span class="path1"></span><span class="path2"></span></i>
-                        </span>
-                        <span class="menu-title">Settings</span>
-                    </a>
-                </div>
-
-            @endrole
-
         </div>
     </nav>
-    <!--end::Menu-->
 
-    <!--begin::Footer-->
     @auth
         <div class="px-5 py-5 mt-auto">
             <div class="separator mb-4"></div>
@@ -166,5 +106,4 @@
             </div>
         </div>
     @endauth
-    <!--end::Footer-->
 </aside>

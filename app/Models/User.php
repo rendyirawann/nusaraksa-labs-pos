@@ -142,7 +142,9 @@ class User extends Authenticatable implements BannableContract
     /** Primary role name for display purposes. */
     public function getRoleLabelAttribute(): string
     {
-        return $this->roles->first()->name ?? 'User';
+        $role = $this->roles->first()?->name;
+
+        return $role ? (\App\Enums\Role::tryFrom($role)?->label() ?? $role) : 'User';
     }
 
     /** @return BelongsTo<Tenant, $this> */

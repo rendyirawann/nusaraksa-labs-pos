@@ -17,7 +17,33 @@ class DashboardAdminController extends Controller
     /** How many days the activity trend chart covers. */
     private const TREND_DAYS = 14;
 
-    public function index(): View
+    /**
+     * Dashboard utama: Superadmin melihat ringkasan platform, staf toko melihat
+     * penjualan toko, dan akun dapur langsung diarahkan ke layar dapur.
+     */
+    public function index(\App\Services\Pos\DashboardService $dashboards): View|\Illuminate\Http\RedirectResponse
+    {
+        $user = auth()->user();
+
+        if ($user->isSuperadmin()) {
+            return view('backend.dashboard.platform', $dashboards->platform());
+        }
+
+        if ($user->tenant_id === null) {
+            return $this->activity();
+        }
+
+        if (! $user->can('view_dashboard')) {
+            return $user->can('view_kitchen') && \Illuminate\Support\Facades\Route::has('pos.kitchen')
+                ? redirect()->route('pos.kitchen')
+                : $this->activity();
+        }
+
+        return view('backend.dashboard.store', $dashboards->store($user->tenant));
+    }
+
+    /** Dashboard aktivitas bawaan (tetap tersedia di menu Log). */
+    public function activity(): View
     {
         $user = auth()->user();
         $isSuperadmin = $user->hasRole(['Superadmin', 'superadmin']);

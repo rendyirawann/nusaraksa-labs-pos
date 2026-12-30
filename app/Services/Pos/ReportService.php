@@ -131,9 +131,14 @@ class ReportService
      */
     public function hourly(string $from, string $to): array
     {
+        // SQLite (dipakai test) tidak punya EXTRACT.
+        $hourExpr = DB::connection()->getDriverName() === 'sqlite'
+            ? "CAST(strftime('%H', created_at) AS INTEGER)"
+            : 'EXTRACT(HOUR FROM created_at)';
+
         $rows = Order::query()->revenue()->betweenDates($from, $to)
-            ->selectRaw('EXTRACT(HOUR FROM created_at) as hour, COUNT(*) as orders')
-            ->groupByRaw('EXTRACT(HOUR FROM created_at)')
+            ->selectRaw("{$hourExpr} as hour, COUNT(*) as orders")
+            ->groupByRaw($hourExpr)
             ->pluck('orders', 'hour');
 
         $hours = [];

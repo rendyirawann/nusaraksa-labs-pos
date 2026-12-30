@@ -16,6 +16,10 @@ use App\Http\Controllers\Backend\MyProfile\SecurityController;
 use App\Http\Controllers\Backend\UserManagement\RoleController;
 use App\Http\Controllers\Backend\UserManagement\UserController;
 
+// Public site
+use App\Http\Controllers\Frontend\LandingController;
+use App\Http\Controllers\Frontend\SeoController;
+
 // Help / system
 use App\Http\Controllers\Backend\Help\LogActivityController;
 use App\Http\Controllers\Backend\Settings\SettingController;
@@ -26,13 +30,19 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 |--------------------------------------------------------------------------
 */
 
-// The app has no public front page — everything lives behind the admin login.
-Route::redirect('/', '/admin/login');
+// --- Situs publik produk (landing, SEO) ---
+Route::middleware('throttle:public')->group(function () {
+    Route::get('/', [LandingController::class, 'index'])->name('home');
+    Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+    Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+});
 
-Route::middleware(['auth', 'forbid-banned-user'])->group(function () {
+// Setiap grup memakai limiter sendiri yang dihitung per route (lihat AppServiceProvider).
+Route::middleware(['auth', 'forbid-banned-user', 'throttle:web'])->group(function () {
 
     // --- Dashboard (every authenticated role) ---
     Route::get('/admin/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
+    Route::get('/admin/ringkasan-aktivitas', [DashboardAdminController::class, 'activity'])->name('dashboard.activity');
 
     // --- My account (every authenticated user) ---
     Route::get('/admin/my-account', [AccountController::class, 'index'])->name('account.index');
@@ -104,6 +114,12 @@ Route::middleware(['auth', 'forbid-banned-user'])->group(function () {
         Route::resource('/admin/roles', RoleController::class);
         Route::get('/admin/get-datarole', [RoleController::class, 'getDataRoles'])->name('get-datarole');
     });
+});
+
+// Modul POS & platform. Limiter dipasang per route di masing-masing file.
+Route::middleware(['auth', 'forbid-banned-user'])->group(function () {
+    require __DIR__ . '/admin/pos.php';
+    require __DIR__ . '/admin/platform.php';
 });
 
 require __DIR__ . '/auth.php';

@@ -1,0 +1,55 @@
+/* Layar dapur: tiga kolom di layar lebar, tab di HP/tablet. */
+.kds__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+
+.kds__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-bottom: 1rem; background: var(--bs-gray-200); padding: .3rem; border-radius: .8rem; }
+.kds__tabs button { border: 0; background: transparent; border-radius: .6rem; padding: .55rem .5rem; font-weight: 500; color: var(--bs-gray-700); }
+.kds__tabs button[aria-selected="true"] { background: var(--bs-body-bg); color: var(--bs-gray-900); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.kds__tabs span, .kds__col-title span { font-variant-numeric: tabular-nums; color: var(--bs-gray-500); margin-inline-start: .25rem; }
+
+.kds__board { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.kds__col-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 .75rem; display: none; }
+.kds__list { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-content: start; }
+
+@media (max-width: 1199.98px) {
+    .kds__col { display: none; }
+    .kds__board[data-active="pending"] [data-col="pending"],
+    .kds__board[data-active="preparing"] [data-col="preparing"],
+    .kds__board[data-active="ready"] [data-col="ready"] { display: block; }
+}
+
+@media (min-width: 1200px) {
+    .kds__board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kds__col-title { display: block; }
+    .kds__list { grid-template-columns: minmax(0, 1fr); }
+    .kds__col { background: var(--bs-gray-100); border-radius: 1rem; padding: 1rem; min-height: 60vh; }
+}
+
+.kds__card { background: var(--bs-body-bg); border: 1px solid var(--bs-gray-200); border-radius: .9rem; overflow: hidden; }
+.kds__card.is-new { border-color: var(--pos-kunyit, #E3A72F); box-shadow: 0 0 0 2px rgba(227, 167, 47, .25); }
+.kds__card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .8rem 1rem .5rem; }
+.kds__q { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--bs-gray-900); line-height: 1; }
+.kds__age { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--bs-gray-600); }
+.kds__age.is-late { color: var(--bs-danger); }
+.kds__who { padding: 0 1rem .5rem; color: var(--bs-gray-700); font-size: .9rem; }
+.kds__note { margin: 0 1rem .5rem; padding: .45rem .65rem; border-radius: .5rem; background: #FBF1DC; color: #5B4310; font-size: .875rem; }
+
+.kds__items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--bs-gray-200); }
+.kds__item { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .2rem .65rem; align-items: start; padding: .7rem 1rem; border: 0; border-bottom: 1px solid var(--bs-gray-200); background: transparent; text-align: start; min-height: 48px; }
+.kds__item:last-child { border-bottom: 0; }
+.kds__item:hover { background: var(--bs-gray-100); }
+.kds__qty { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+.kds__name { font-weight: 500; color: var(--bs-gray-900); }
+.kds__sub { grid-column: 2 / 4; font-size: .85rem; color: var(--bs-gray-600); }
+.kds__state { font-size: .8rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background: var(--bs-gray-200); color: var(--bs-gray-700); white-space: nowrap; }
+.kds__state[data-s="cooking"] { background: #FBF1DC; color: #5B4310; }
+.kds__state[data-s="ready"] { background: var(--pos-laut-soft, #E3F0EE); color: var(--pos-laut-dark, #0A4F4B); }
+.kds__state[data-s="served"] { background: transparent; color: var(--bs-gray-500); }
+.kds__item[data-s="served"] .kds__name { text-decoration: line-through; color: var(--bs-gray-500); }
+
+.kds__actions { display: flex; gap: .5rem; padding: .75rem 1rem; background: var(--bs-gray-100); }
+.kds__actions .btn { flex: 1; }
+.kds__empty { color: var(--bs-gray-500); text-align: center; padding: 2.5rem 1rem; }
+
+[data-bs-theme="dark"] .kds__note, [data-bs-theme="dark"] .kds__state[data-s="cooking"] { background: #3A2E12; color: #F3D28C; }
+
+.kds:fullscreen { background: var(--bs-body-bg); padding: 1rem; overflow: auto; }

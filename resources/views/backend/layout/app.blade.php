@@ -24,6 +24,7 @@
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/app-shell.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/pos.css') }}?v={{ @filemtime(public_path('assets/css/pos.css')) }}" rel="stylesheet" type="text/css" />
     <!--end::Global Stylesheets Bundle-->
 
     <style>
@@ -182,6 +183,8 @@
         </header>
         <!--end::Header-->
 
+        @include('backend.layout.context-bar')
+
         <!--begin::Content-->
         <main class="app-content" id="kt_content">
             <div class="container-fluid">
@@ -207,6 +210,7 @@
     <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
     <script src="{{ asset('assets/js/widgets.bundle.js') }}"></script>
     <script src="{{ asset('assets/js/app-shell.js') }}"></script>
+    <script src="{{ asset('assets/js/pos.js') }}?v={{ @filemtime(public_path('assets/js/pos.js')) }}"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
