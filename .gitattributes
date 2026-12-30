@@ -9,3 +9,7 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Skrip Windows harus CRLF agar label goto di cmd tidak rusak.
+*.bat text eol=crlf
+*.cmd text eol=crlf
