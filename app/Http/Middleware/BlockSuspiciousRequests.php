@@ -60,7 +60,7 @@ class BlockSuspiciousRequests
                 continue;
             }
 
-            Log::channel(config('logging.default'))->warning('Blocked suspicious request', [
+            Log::channel('security')->warning('Blocked suspicious request', [
                 'ip' => $request->ip(),
                 'method' => $request->method(),
                 'uri' => $request->getRequestUri(),

@@ -52,6 +52,16 @@ return [
 
     'channels' => [
 
+        // Kejadian keamanan: login gagal/berhasil, spam ditolak, request
+        // mencurigakan diblokir. Disimpan 30 hari, terpisah dari log aplikasi.
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security.log'),
+            'level' => 'info',
+            'days' => 30,
+            'replace_placeholders' => true,
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),

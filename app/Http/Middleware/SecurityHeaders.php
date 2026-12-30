@@ -24,7 +24,6 @@ class SecurityHeaders
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
-        $response->headers->set('Cross-Origin-Resource-Policy', 'same-site');
         $response->headers->set(
             'Permissions-Policy',
             'accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), '
@@ -34,6 +33,10 @@ class SecurityHeaders
         // Hide server fingerprints where PHP lets us.
         $response->headers->remove('X-Powered-By');
         $response->headers->remove('Server');
+
+        if ($this->shouldNoindex($request)) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
 
         if ($request->secure() && config('security.hsts', false)) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -56,6 +59,46 @@ class SecurityHeaders
         return $response;
     }
 
+    /**
+     * Panel admin, API, dan semua lingkungan non-production tidak boleh
+     * masuk indeks mesin pencari.
+     */
+    private function shouldNoindex(Request $request): bool
+    {
+        if ($request->is('admin', 'admin/*', 'api/*', 'docs/*')) {
+            return true;
+        }
+
+        return ! app()->isProduction() && ! config('seo.index_non_production', false);
+    }
+
+    /**
+     * Host dev server Vite (file public/hot) supaya HMR tidak diblokir CSP
+     * saat development. Di production file ini tidak ada.
+     *
+     * @return list<string>
+     */
+    private function viteDevHosts(): array
+    {
+        $hot = public_path('hot');
+
+        if (app()->isProduction() || ! is_file($hot)) {
+            return [];
+        }
+
+        $url = rtrim(trim((string) file_get_contents($hot)), '/');
+        $parts = parse_url($url);
+
+        if (! isset($parts['host'])) {
+            return [];
+        }
+
+        $port = isset($parts['port']) ? ':' . $parts['port'] : '';
+        $host = str_contains($parts['host'], ':') ? '[' . $parts['host'] . ']' : $parts['host'];
+
+        return [$url, 'ws://' . $host . $port];
+    }
+
     private function isHtml(Response $response): bool
     {
         return str_contains((string) $response->headers->get('Content-Type', 'text/html'), 'text/html');
@@ -64,12 +107,13 @@ class SecurityHeaders
     private function policy(): string
     {
         $extra = array_filter(array_map('trim', (array) config('security.csp.extra_hosts', [])));
+        $extra = array_merge($extra, $this->viteDevHosts());
         $hosts = $extra === [] ? '' : ' ' . implode(' ', $extra);
 
         $directives = [
             "default-src 'self'",
             // Metronic ships inline bootstrapping code and some plugins eval templates.
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com" . $hosts,
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://challenges.cloudflare.com" . $hosts,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com" . $hosts,
             "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
             // Avatars, generated branding, data: sprites and blob: canvas exports.
@@ -78,7 +122,7 @@ class SecurityHeaders
             // Same-origin XHR plus the Reverb websocket.
             "connect-src 'self' ws: wss: https:" . $hosts,
             "worker-src 'self' blob:",
-            "frame-src 'self'",
+            "frame-src 'self' https://challenges.cloudflare.com",
             "frame-ancestors 'self'",
             "form-action 'self'",
             "base-uri 'self'",

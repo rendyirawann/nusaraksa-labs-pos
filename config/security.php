@@ -56,8 +56,21 @@ return [
     */
 
     'rate_limits' => [
-        // Whole-app guard against scraping / flooding, keyed by user or IP.
-        'web' => (int) env('RATE_LIMIT_WEB', 300),
+        // Semua limiter dihitung PER ROUTE (nama route + user id, atau IP untuk
+        // tamu). Jadi membuka banyak halaman tidak menghabiskan satu kuota
+        // bersama, dan satu jaringan kantor tidak saling memblokir.
+
+        // Halaman web biasa (GET) per route.
+        'web' => (int) env('RATE_LIMIT_WEB', 600),
+
+        // Halaman publik (landing, sitemap, robots) per route per IP.
+        'public' => (int) env('RATE_LIMIT_PUBLIC', 240),
+
+        // Polling layar dapur / pesanan berjalan dan pencarian dropdown.
+        'poll' => (int) env('RATE_LIMIT_POLL', 240),
+
+        // Form publik yang mengirim data (kontak, registrasi toko).
+        'form' => (int) env('RATE_LIMIT_FORM', 10),
 
         // Login attempts per IP+username, on top of the per-account lockout.
         'login' => (int) env('RATE_LIMIT_LOGIN', 5),
@@ -66,10 +79,31 @@ return [
         'password' => (int) env('RATE_LIMIT_PASSWORD', 5),
 
         // Write operations (POST/PUT/PATCH/DELETE) per authenticated user.
-        'write' => (int) env('RATE_LIMIT_WRITE', 60),
+        'write' => (int) env('RATE_LIMIT_WRITE', 120),
 
         // JSON API surface.
-        'api' => (int) env('RATE_LIMIT_API', 60),
+        'api' => (int) env('RATE_LIMIT_API', 120),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Anti-spam form publik
+    |--------------------------------------------------------------------------
+    | Honeypot (field tersembunyi yang tidak boleh diisi) + time-trap (form
+    | yang terkirim lebih cepat dari min_seconds dianggap bot). Turnstile
+    | opsional: aktif hanya bila TURNSTILE_ENABLED=true dan key terisi.
+    */
+    "spam" => [
+        "honeypot_field" => "website_url",
+        "timestamp_field" => "_form_started",
+        "min_seconds" => (int) env("SPAM_MIN_SECONDS", 2),
+        "max_minutes" => (int) env("SPAM_MAX_MINUTES", 120),
+    ],
+
+    "turnstile" => [
+        "enabled" => (bool) env("TURNSTILE_ENABLED", false),
+        "site_key" => env("TURNSTILE_SITE_KEY"),
+        "secret_key" => env("TURNSTILE_SECRET_KEY"),
     ],
 
 ];

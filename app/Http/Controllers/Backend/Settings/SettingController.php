@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\BrandingService;
 use App\Support\ActivityRecorder;
 use App\Support\Brand;
 use Illuminate\Http\RedirectResponse;
