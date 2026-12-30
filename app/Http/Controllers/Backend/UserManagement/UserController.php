@@ -108,25 +108,25 @@ class UserController extends Controller implements HasMiddleware
                         return ' <div class="d-flex align-items-center">
                                         <div class="symbol symbol-45px me-5">
 
-                                                <img src="' . asset('storage/user/avatar/' . $row->avatar) . '" alt="' . $row->name . '"  />
+                                                <img src="' . e(asset('storage/user/avatar/' . $row->avatar)) . '" alt="' . e($row->name) . '"  />
 
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <a href="' . route('users.show', $row->id) . '" class="text-gray-800 text-hover-primary mb-1">' . $row->name . '</a>
-                                            <span>' . $row->email . '</span>
+                                            <a href="' . route('users.show', $row->id) . '" class="text-gray-800 text-hover-primary mb-1">' . e($row->name) . '</a>
+                                            <span>' . e($row->email) . '</span>
 
                                         </div>
                                     </div>';
                     } else {
                         // Jika avatar kosong, tampilkan huruf pertama dari nama pengguna
-                        $initial = strtoupper(substr($row->name, 0, 1));
+                        $initial = e(mb_strtoupper(mb_substr((string) $row->name, 0, 1)));
                         return '<div class="d-flex align-items-center">
                                     <div class="symbol symbol-circle symbol-50px overflow-hidden me-3">
                                         <div class="symbol-label fs-3 bg-light-primary text-primary">' . $initial . '</div>
                                     </div>
                                     <div class="d-flex flex-column">
-                                        <a href="' . route('users.show', $row->id) . '" class="text-gray-800 text-hover-primary mb-1">' . $row->name . '</a>
-                                        <span>' . $row->email . '</span>
+                                        <a href="' . route('users.show', $row->id) . '" class="text-gray-800 text-hover-primary mb-1">' . e($row->name) . '</a>
+                                        <span>' . e($row->email) . '</span>
                                     </div>
                                 </div>';
                     }
@@ -141,7 +141,7 @@ class UserController extends Controller implements HasMiddleware
                     }
 
                     // Jika ada roles, gabungkan menjadi string yang dipisahkan koma
-                    return implode(', ', $roleNames->toArray());
+                    return e(implode(', ', $roleNames->toArray()));
                 })
 
                 ->addColumn('last_login_at', function ($row) {
@@ -153,7 +153,7 @@ class UserController extends Controller implements HasMiddleware
                     }
                 })
                 ->addColumn('last_login_ip', function ($row) {
-                    return '<div class="badge badge-light fw-bold">' . ($row->last_ip ?: 'N/A') . '</div>';
+                    return '<div class="badge badge-light fw-bold">' . e($row->last_ip ?: 'N/A') . '</div>';
                 })
                 ->addColumn('joined_date', function ($row) {
                     if ($row->created_at) {
@@ -262,7 +262,7 @@ class UserController extends Controller implements HasMiddleware
             'no_wa'    => 'required|string|max:20|min:10|unique:users,no_wa',
             'email'    => 'required|string|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
-            'avatar'   => 'nullable|mimes:jpg,png,svg|max:2048',
+            'avatar'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'roles'    => 'required',
         ], [
             'name.required'    => 'Nama Lengkap wajib diisi',
@@ -287,7 +287,7 @@ class UserController extends Controller implements HasMiddleware
             'password.min'       => 'Kata Sandi minimal 8 karakter',
             'password.confirmed' => 'Kata Sandi tidak sama',
 
-            'avatar.mimes' => 'Avatar harus format .jpg .png .svg',
+            'avatar.mimes' => 'Avatar harus format .jpg, .png, atau .webp',
             'avatar.max'   => 'Ukuran file Avatar maksimal 2 MB',
 
             'roles.required' => 'Role wajib diisi',
@@ -614,7 +614,7 @@ class UserController extends Controller implements HasMiddleware
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $id,
             'password' => 'confirmed',
-            'avatar' => 'nullable|mimes:jpg,png,svg|max:2048',
+            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'roles' => 'required',
             // 'skpd_id' => 'required',
         ], [
@@ -624,7 +624,7 @@ class UserController extends Controller implements HasMiddleware
             'email.email' => 'Format Email tidak valid',
             'email.unique' => 'Email sudah terdaftar',
             'password.confirmed' => 'Kata Sandi tidak sama',
-            'avatar.mimes' => 'Avatar harus format .jpg .png .svg',
+            'avatar.mimes' => 'Avatar harus format .jpg, .png, atau .webp',
             'avatar.max' => 'Ukuran file Avatar maksimal 2 MB',
             'roles.required' => 'Role wajib diisi',
             // 'skpd_id.required' => 'Skpd wajib diisi',

@@ -57,12 +57,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // endpoint that authenticates by signature instead (e.g. a webhook).
         $middleware->validateCsrfTokens(except: []);
 
-        // Only trust a reverse proxy when one is actually configured —
-        // trusting "*" without a proxy would let a client spoof its own IP
-        // through X-Forwarded-For and defeat the rate limiter.
-        if ($proxies = env('TRUSTED_PROXIES')) {
-            $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
-        }
+        // Proxy tepercaya (TRUSTED_PROXIES) diatur di AppServiceProvider::configureProxies()
+        // lewat config('security.trusted_proxies'), agar tetap terbaca saat config di-cache.
 
         // Toko aktif harus sudah ditetapkan sebelum route model binding, supaya
         // {order}/{product} selalu dicari di dalam toko yang benar.

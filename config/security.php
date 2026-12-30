@@ -3,6 +3,13 @@
 return [
 
     /*
+    | Proxy tepercaya. Kosongkan bila aplikasi tidak berada di belakang reverse
+    | proxy. Isi daftar IP dipisah koma, atau "*" bila proxy satu-satunya jalan
+    | masuk (mis. Cloudflare Tunnel / load balancer).
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     |--------------------------------------------------------------------------
     | Content Security Policy
     |--------------------------------------------------------------------------

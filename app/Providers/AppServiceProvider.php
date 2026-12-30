@@ -7,6 +7,7 @@ use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\Model;
 use App\View\Composers\NotificationComposer;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -26,9 +27,26 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(TenantContext::class);
     }
 
+    /**
+     * Percayai reverse proxy hanya bila TRUSTED_PROXIES diisi. Memercayai "*"
+     * tanpa proxy membuat klien bisa memalsukan IP lewat X-Forwarded-For dan
+     * mengakali rate limiter.
+     */
+    private function configureProxies(): void
+    {
+        $proxies = trim((string) config('security.trusted_proxies'));
+
+        if ($proxies === '') {
+            return;
+        }
+
+        TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+    }
+
     public function boot(): void
     {
         $this->configureUrls();
+        $this->configureProxies();
         $this->configureAuthorization();
         $this->configurePasswordPolicy();
         $this->configureRateLimiting();

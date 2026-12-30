@@ -99,8 +99,9 @@ Route::middleware(['auth', 'forbid-banned-user', 'throttle:web'])->group(functio
     });
 
     // --- Profile & security pages (resource controllers keep their own verbs) ---
-    Route::resource('/admin/my-profile', ProfileController::class);
-    Route::resource('/admin/my-security', SecurityController::class);
+    // Hanya verb yang benar-benar ada di controller; sisanya dulu 500.
+    Route::resource('/admin/my-profile', ProfileController::class)->only(['index', 'edit', 'update']);
+    Route::resource('/admin/my-security', SecurityController::class)->only(['index', 'edit', 'update']);
 
     // --- Settings page (read) ---
     Route::get('/admin/settings', [SettingController::class, 'index'])
@@ -113,12 +114,12 @@ Route::middleware(['auth', 'forbid-banned-user', 'throttle:web'])->group(functio
     |----------------------------------------------------------------------
     */
     Route::middleware('can:view_resources')->group(function () {
-        Route::resource('/admin/users', UserController::class);
+        Route::resource('/admin/users', UserController::class)->except(['create']);
         Route::get('/admin/get-datauser', [UserController::class, 'getDataUsers'])->name('get-users');
         Route::get('/admin/get-user-show-log/{id}', [UserController::class, 'getLoginSession'])->name('get-user-show-log');
         Route::get('/admin/get-user-show-log-activity/{id}', [UserController::class, 'getActivity'])->name('get-user-show-log-activity');
 
-        Route::resource('/admin/roles', RoleController::class);
+        Route::resource('/admin/roles', RoleController::class)->except(['create']);
         Route::get('/admin/get-datarole', [RoleController::class, 'getDataRoles'])->name('get-datarole');
     });
 });

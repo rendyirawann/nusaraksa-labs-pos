@@ -71,8 +71,8 @@ class SettingController extends Controller
             'footer_linkedin' => ['nullable', 'url', 'max:200'],
 
             // --- Uploads ---
-            'site_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,svg,webp', 'max:2048'],
-            'site_favicon' => ['nullable', 'file', 'mimes:png,ico,svg', 'max:512'],
+            'site_logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'] /* SVG ditolak: bisa memuat skrip */,
+            'site_favicon' => ['nullable', 'file', 'mimes:png,ico', 'max:512'],
             'site_og_image' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
         ]);
 
