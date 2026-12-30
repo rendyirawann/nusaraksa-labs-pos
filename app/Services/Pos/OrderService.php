@@ -188,7 +188,8 @@ class OrderService
             if ($wasPaid && $order->customer_id) {
                 Customer::whereKey($order->customer_id)->where('total_orders', '>', 0)->update([
                     'total_orders' => DB::raw('total_orders - 1'),
-                    'total_spent' => DB::raw('GREATEST(total_spent - ' . (int) $order->total . ', 0)'),
+                    // CASE, bukan GREATEST(), agar jalan di pgsql, mysql, dan sqlite (test).
+                    'total_spent' => DB::raw('CASE WHEN total_spent > ' . (int) $order->total . ' THEN total_spent - ' . (int) $order->total . ' ELSE 0 END'),
                 ]);
             }
 

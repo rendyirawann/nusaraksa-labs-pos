@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Nusaraksa Labs POS — komponen halaman modul (pesanan, shift, laporan,
+   toko, staf, langganan, platform). Dimuat per halaman lewat
+   backend/pos/partials/module-assets. Tidak menimpa pos.css.
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    --pm-teal: #0E6B66;
+    --pm-teal-soft: #E3F0EE;
+    --pm-amber: #B7791F;
+    --pm-amber-soft: #FBF1DC;
+    --pm-blue: #2B6CB0;
+    --pm-blue-soft: #E5EEF9;
+    --pm-rose: #C0394B;
+    --pm-rose-soft: #FBE7EA;
+    --pm-violet: #6B46C1;
+    --pm-violet-soft: #EEE8FA;
+    --pm-green: #2F855A;
+    --pm-green-soft: #E3F4EA;
+    --pm-slate: #4A5568;
+    --pm-slate-soft: #EDF0F4;
+    --pm-card-border: #E7E3DC;
+}
+
+[data-bs-theme="dark"] {
+    --pm-teal: #5CC2BA;
+    --pm-teal-soft: rgba(92, 194, 186, .12);
+    --pm-amber: #F0B958;
+    --pm-amber-soft: rgba(240, 185, 88, .12);
+    --pm-blue: #7FB0EA;
+    --pm-blue-soft: rgba(127, 176, 234, .12);
+    --pm-rose: #F08A98;
+    --pm-rose-soft: rgba(240, 138, 152, .12);
+    --pm-violet: #B49AF0;
+    --pm-violet-soft: rgba(180, 154, 240, .12);
+    --pm-green: #6FCF97;
+    --pm-green-soft: rgba(111, 207, 151, .12);
+    --pm-slate: #A0AEC0;
+    --pm-slate-soft: rgba(160, 174, 192, .12);
+    --pm-card-border: rgba(255, 255, 255, .08);
+}
+
+/* --- Hero: kartu utama berwarna di bagian atas halaman --- */
+.pm-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    padding: clamp(1.15rem, 2.5vw, 1.75rem);
+    color: #fff;
+    background:
+        radial-gradient(circle at 92% -10%, rgba(255, 255, 255, .16) 0, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 8% 120%, rgba(227, 167, 47, .35) 0, rgba(227, 167, 47, 0) 42%),
+        linear-gradient(135deg, #0E6B66 0%, #0B5753 55%, #093F3C 100%);
+    box-shadow: 0 10px 30px -18px rgba(9, 63, 60, .8);
+}
+
+.pm-hero--amber {
+    background:
+        radial-gradient(circle at 92% -10%, rgba(255, 255, 255, .2) 0, rgba(255, 255, 255, 0) 38%),
+        linear-gradient(135deg, #B7791F 0%, #975A16 60%, #744210 100%);
+}
+
+.pm-hero--slate {
+    background:
+        radial-gradient(circle at 92% -10%, rgba(255, 255, 255, .14) 0, rgba(255, 255, 255, 0) 38%),
+        linear-gradient(135deg, #2D3748 0%, #1F2733 100%);
+}
+
+.pm-hero__eyebrow { font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+.pm-hero__title { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.2; margin: .25rem 0 .35rem; color: #fff; }
+.pm-hero__meta { opacity: .85; font-size: .95rem; }
+.pm-hero .btn-hero {
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+}
+.pm-hero .btn-hero:hover, .pm-hero .btn-hero:focus { background: rgba(255, 255, 255, .26); color: #fff; }
+.pm-hero .btn-hero-solid { background: #fff; color: #0B5753; border: 0; font-weight: 600; }
+.pm-hero .btn-hero-solid:hover { background: #F2F7F6; color: #093F3C; }
+
+.pm-hero__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+.pm-hero__cell { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .14); border-radius: .8rem; padding: .7rem .9rem; }
+.pm-hero__cell-label { font-size: .8rem; opacity: .8; }
+.pm-hero__cell-value { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* --- Kartu statistik dengan ikon berwarna --- */
+.pm-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: .95rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--pm-card-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-stat::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -60% auto;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--pm-accent-soft, var(--pm-teal-soft));
+    opacity: .7;
+    pointer-events: none;
+}
+
+.pm-stat__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .75rem;
+    background: var(--pm-accent-soft, var(--pm-teal-soft));
+    color: var(--pm-accent, var(--pm-teal));
+    font-size: 1.35rem;
+    position: relative;
+    z-index: 1;
+}
+
+.pm-stat__icon i, .pm-dot-icon i { color: inherit !important; font-size: inherit; line-height: 1; }
+.pm-stat__body { min-width: 0; position: relative; z-index: 1; }
+.pm-stat__label { color: var(--bs-gray-600); font-size: .85rem; }
+.pm-stat__value { font-size: clamp(1.1rem, 2.1vw, 1.45rem); font-weight: 700; color: var(--bs-gray-900); font-variant-numeric: tabular-nums; line-height: 1.25; word-break: break-word; }
+.pm-stat__hint { color: var(--bs-gray-500); font-size: .8rem; }
+
+.pm-accent-teal { --pm-accent: var(--pm-teal); --pm-accent-soft: var(--pm-teal-soft); }
+.pm-accent-amber { --pm-accent: var(--pm-amber); --pm-accent-soft: var(--pm-amber-soft); }
+.pm-accent-blue { --pm-accent: var(--pm-blue); --pm-accent-soft: var(--pm-blue-soft); }
+.pm-accent-rose { --pm-accent: var(--pm-rose); --pm-accent-soft: var(--pm-rose-soft); }
+.pm-accent-violet { --pm-accent: var(--pm-violet); --pm-accent-soft: var(--pm-violet-soft); }
+.pm-accent-green { --pm-accent: var(--pm-green); --pm-accent-soft: var(--pm-green-soft); }
+.pm-accent-slate { --pm-accent: var(--pm-slate); --pm-accent-soft: var(--pm-slate-soft); }
+
+/* --- Kartu panel --- */
+.pm-card { border: 1px solid var(--pm-card-border); border-radius: 1rem; box-shadow: none; }
+.pm-card > .card-header { min-height: 60px; }
+.pm-card__title { display: flex; align-items: center; gap: .6rem; font-size: 1.05rem; font-weight: 600; color: var(--bs-gray-900); margin: 0; }
+.pm-card__title .pm-dot-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem; border-radius: .6rem; font-size: 1.1rem;
+    background: var(--pm-accent-soft, var(--pm-teal-soft)); color: var(--pm-accent, var(--pm-teal));
+}
+
+/* --- Filter bar --- */
+.pm-card__filters { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 2.25rem .75rem; }
+@media (max-width: 767.98px) { .pm-card__filters { padding: 1rem 1rem .5rem; } }
+.pm-filter {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: .75rem;
+    align-items: end;
+}
+.pm-filter .form-label { font-size: .82rem; color: var(--bs-gray-600); margin-bottom: .3rem; }
+
+.pm-segment { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; border-radius: .8rem; background: var(--bs-gray-100); }
+.pm-segment a, .pm-segment button {
+    border: 0; background: transparent; color: var(--bs-gray-700);
+    padding: .4rem .8rem; border-radius: .6rem; font-size: .9rem; font-weight: 500; text-decoration: none;
+}
+.pm-segment a:hover, .pm-segment button:hover { color: var(--bs-primary); }
+.pm-segment .active { background: var(--bs-body-bg); color: var(--bs-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+
+/* --- Daftar baris kunci-nilai --- */
+.pm-kv { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed var(--bs-gray-200); }
+.pm-kv:last-child { border-bottom: 0; }
+.pm-kv__k { color: var(--bs-gray-600); }
+.pm-kv__v { font-weight: 600; color: var(--bs-gray-900); text-align: end; font-variant-numeric: tabular-nums; }
+.pm-kv--total .pm-kv__k, .pm-kv--total .pm-kv__v { font-size: 1.1rem; font-weight: 700; color: var(--bs-gray-900); }
+
+/* --- Timeline --- */
+.pm-timeline { list-style: none; margin: 0; padding: 0; }
+.pm-timeline li { position: relative; padding: 0 0 1.1rem 1.75rem; }
+.pm-timeline li::before { content: ""; position: absolute; left: .45rem; top: .9rem; bottom: -.1rem; width: 2px; background: var(--bs-gray-200); }
+.pm-timeline li:last-child::before { display: none; }
+.pm-timeline__dot { position: absolute; left: 0; top: .2rem; width: 1rem; height: 1rem; border-radius: 50%; border: 3px solid var(--bs-body-bg); background: var(--pm-accent, var(--pm-teal)); box-shadow: 0 0 0 2px var(--pm-accent-soft, var(--pm-teal-soft)); }
+.pm-timeline__title { font-weight: 600; color: var(--bs-gray-900); }
+.pm-timeline__time { font-size: .85rem; color: var(--bs-gray-500); }
+
+/* --- Avatar inisial --- */
+.pm-avatar {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 2.4rem; height: 2.4rem; border-radius: .75rem; font-weight: 700; font-size: .9rem;
+    background: var(--pm-accent-soft, var(--pm-teal-soft)); color: var(--pm-accent, var(--pm-teal));
+}
+
+/* --- Kartu paket --- */
+.pm-plan {
+    position: relative; height: 100%; display: flex; flex-direction: column;
+    border: 1px solid var(--pm-card-border); border-radius: 1rem; padding: 1.25rem; background: var(--bs-body-bg);
+}
+.pm-plan--featured { border: 2px solid var(--bs-primary); box-shadow: 0 12px 30px -20px rgba(14, 107, 102, .7); }
+.pm-plan--current { background: linear-gradient(180deg, var(--pm-teal-soft) 0, var(--bs-body-bg) 55%); }
+.pm-plan__badge { position: absolute; top: -.7rem; right: 1rem; }
+.pm-plan__price { font-size: 1.5rem; font-weight: 700; color: var(--bs-gray-900); font-variant-numeric: tabular-nums; }
+.pm-plan ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.pm-plan li { display: flex; gap: .5rem; padding: .25rem 0; color: var(--bs-gray-700); font-size: .95rem; }
+.pm-plan li i { color: var(--bs-primary); margin-top: .15rem; }
+
+/* --- Pratinjau struk mini --- */
+.pm-receipt-preview {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #fff; color: #111; border-radius: .5rem; padding: 1rem .9rem;
+    max-width: 280px; margin: 0 auto; font-size: 12px; line-height: 1.45;
+    box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .35);
+    background-image: linear-gradient(180deg, #fff 0, #fff calc(100% - 8px), transparent calc(100% - 8px));
+}
+.pm-receipt-preview hr { border: 0; border-top: 1px dashed #999; margin: .5rem 0; opacity: 1; }
+
+/* --- Selisih kas --- */
+.pm-diff { border-radius: .8rem; padding: .85rem 1rem; background: var(--bs-gray-100); }
+.pm-diff--ok { background: var(--pm-green-soft); color: var(--pm-green); }
+.pm-diff--over { background: var(--pm-blue-soft); color: var(--pm-blue); }
+.pm-diff--short { background: var(--pm-rose-soft); color: var(--pm-rose); }
+
+/* --- Tabel --- */
+.pm-table thead th { background: var(--bs-gray-100); color: var(--bs-gray-600); font-weight: 600; font-size: .82rem; }
+.pm-table thead th:first-child { border-top-left-radius: .6rem; border-bottom-left-radius: .6rem; }
+.pm-table thead th:last-child { border-top-right-radius: .6rem; border-bottom-right-radius: .6rem; }
+
+.pm-empty { text-align: center; padding: 2rem 1rem; color: var(--bs-gray-500); }
+.pm-empty i { font-size: 2.5rem; color: var(--bs-gray-400); display: block; margin-bottom: .5rem; }
+
+/* --- Cetak: hanya isi halaman, hitam di atas putih --- */
+.pm-print-only { display: none; }
+
+@media print {
+    @page { margin: 12mm; }
+    body, body.app-blank { background: #fff !important; color: #000 !important; }
+    .app-header, .app-footer, #kt_app_sidebar, .sidebar-overlay, .pos-context-bar,
+    .pm-no-print, .btn, .dataTables_length, .dataTables_filter, .dataTables_paginate, .dataTables_info { display: none !important; }
+    .pm-print-only { display: block !important; }
+    .app-content { padding: 0 !important; }
+    .card, .pm-card, .pm-stat, .pm-plan { border: 1px solid #bbb !important; box-shadow: none !important; break-inside: avoid; background: #fff !important; }
+    .pm-stat::after { display: none; }
+    .pm-stat__icon { display: none; }
+    .pm-hero { background: #fff !important; color: #000 !important; border: 1px solid #bbb; box-shadow: none; }
+    .pm-hero__title, .pm-hero__cell-value { color: #000 !important; }
+    .pm-hero__cell { border-color: #ccc; background: #fff; }
+    .text-muted, .pm-stat__label, .pm-stat__hint { color: #444 !important; }
+    a { color: #000 !important; text-decoration: none; }
+    .badge { border: 1px solid #999; color: #000 !important; background: #fff !important; }
+    .col-print-6 { width: 50% !important; flex: 0 0 auto; }
+}

@@ -23,7 +23,7 @@ class CategoryController extends Controller
 
     public function data(): JsonResponse
     {
-        $query = Category::query()->withCount('products')->select('categories.*');
+        $query = Category::query()->select('categories.*')->withCount('products');
 
         return DataTables::eloquent($query)
             ->editColumn('is_active', fn (Category $c) => view('backend.pos.partials.status-badge', ['active' => $c->is_active])->render())
@@ -48,8 +48,12 @@ class CategoryController extends Controller
 
     public function update(CategoryRequest $request, Category $category): JsonResponse
     {
-        $category->update($request->validated() + ['is_active' => $request->boolean('is_active')]);
-        ActivityRecorder::updated('kategori', "Mengubah kategori {$category->name}", $category->getChanges(), $category);
+        $category->fill($request->validated() + ['is_active' => $request->boolean('is_active')]);
+        $changed = array_keys($category->getDirty());
+        $old = array_intersect_key($category->getOriginal(), array_flip($changed));
+        $category->save();
+
+        ActivityRecorder::updated('kategori', "Mengubah kategori {$category->name}", $old, $category->only($changed), $category);
 
         return response()->json(['status' => 'success', 'message' => 'Kategori diperbarui.']);
     }

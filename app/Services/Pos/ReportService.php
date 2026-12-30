@@ -27,7 +27,10 @@ class ReportService
             ->selectRaw('COALESCE(SUM(quantity),0) as qty, COALESCE(SUM(unit_cost * quantity),0) as cogs')
             ->first();
 
-        $expenses = (int) Expense::query()->whereBetween('spent_at', [$from, $to])->sum('amount');
+        $expenses = (int) Expense::query()
+            ->whereDate('spent_at', '>=', $from)
+            ->whereDate('spent_at', '<=', $to)
+            ->sum('amount');
 
         $revenue = (int) $totals->revenue;
         $count = (int) $totals->orders;
