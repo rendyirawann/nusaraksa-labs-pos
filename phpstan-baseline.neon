@@ -1,0 +1,583 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Spatie\\Permission\\Models\\Permission\:\:\$category\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Console/Commands/GeneratePermissions.php
+
+		-
+			message: '#^Argument of an invalid type Illuminate\\Routing\\RouteCollectionInterface supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Console/Commands/GeneratePermissions.php
+
+		-
+			message: '#^Parameter \#4 \$new of static method App\\Support\\ActivityRecorder\:\:updated\(\) expects array, App\\Models\\Product given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogController.php
+
+		-
+			message: '#^Constant L5_SWAGGER_CONST_HOST not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/OpenApi/Spec.php
+
+		-
+			message: '#^Parameter \#4 \$new of static method App\\Support\\ActivityRecorder\:\:updated\(\) expects array, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/V1/ProfileController.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between Laravel\\Sanctum\\PersonalAccessToken and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Api/V1/ProfileController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/EmailVerificationPromptController.php
+
+		-
+			message: '#^Call to function method_exists\(\) with App\\Models\\User and ''assignRole'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/Auth/SocialLoginController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Controllers/Auth/SocialLoginController.php
+
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Access to an undefined property Spatie\\Activitylog\\Models\\Activity\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Dashboard/DashboardAdminController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\ConnectionInterface\:\:getDriverName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Help/LogActivityController.php
+
+		-
+			message: '#^Call to an undefined method Yajra\\DataTables\\DataTableAbstract\:\:filterColumn\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Help/LogActivityController.php
+
+		-
+			message: '#^PHPDoc tag @return with type Illuminate\\Http\\Response is incompatible with native type Illuminate\\View\\View\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: app/Http/Controllers/Backend/MyProfile/AccountController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\MyProfile\\ActivityController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/MyProfile/ActivityController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\MyProfile\\LoginSessionController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/MyProfile/LoginSessionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\MyProfile\\ProfileController\:\:index\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/MyProfile/ProfileController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/SubscriptionController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Backend/Platform/SubscriptionController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Http/Controllers/Backend/Platform/SubscriptionController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Tenant\:\:\$orders_today\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\BusinessType\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\TenantStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Platform/TenantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Customer\:\:\$spent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/CustomerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Customer\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/CustomerController.php
+
+		-
+			message: '#^Cannot call method diffForHumans\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/CustomerController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/CustomerController.php
+
+		-
+			message: '#^Cannot cast Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Order\> to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/CustomerController.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/ExpenseController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/ExpenseController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/ExpenseController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/OrderController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type App\\Enums\\OrderType\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/OrderController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/OrderController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$available\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/ProductController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$out_of_stock\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/ProductController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/ProductController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>max_products" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/ProductController.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/PromoController.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/PromoController.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/PromoController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/PromoController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/ShiftController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model&object\{pivot\: Illuminate\\Database\\Eloquent\\Relations\\Pivot\}\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/StaffController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Controllers/Backend/Pos/StaffController.php
+
+		-
+			message: '#^Cannot call method diffForHumans\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/StaffController.php
+
+		-
+			message: '#^Cannot call method translatedFormat\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Backend/Pos/StaffController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>max_users" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Http/Controllers/Backend/Pos/StaffController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:destroy\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:edit\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:show\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:show\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:store\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 3
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\RoleController\:\:update\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 3
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^PHPDoc tag @return with type Illuminate\\Http\\Response is incompatible with native type Illuminate\\View\\View\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Property Spatie\\Permission\\Models\\Role\:\:\$updated_at \(Illuminate\\Support\\Carbon\|null\) does not accept Carbon\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/RoleController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:destroy\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:edit\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:show\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:show\(\) should return Illuminate\\Http\\Response but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:store\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 3
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Backend\\UserManagement\\UserController\:\:update\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 3
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^PHPDoc tag @return with type Illuminate\\Http\\Response is incompatible with native type Illuminate\\View\\View\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: app/Http/Controllers/Backend/UserManagement/UserController.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/ExpenseResource.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type string\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/ExpenseResource.php
+
+		-
+			message: '#^Cannot call method toIso8601String\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Support\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/OrderResource.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Support\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/ShiftResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\ShiftStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/ShiftResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\BusinessType\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/TenantResource.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Enums\\TenantStatus\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Resources/TenantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ingredient\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Promo.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Promo.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>price_monthly" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Pos/DashboardService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Pos/OrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$amount\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$day\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$orders\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$revenue\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$service\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Pos/ReportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Order\:\:\$amount\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Pos/ShiftService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>amount" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Pos/ShiftService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>value" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Pos/ShiftService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ingredient\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Pos/StockService.php
+
+		-
+			message: '#^Property App\\Models\\Ingredient\:\:\$cost_per_unit \(string\) does not accept float\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/Pos/StockService.php
+
+		-
+			message: '#^Property App\\Models\\Ingredient\:\:\$stock \(string\) does not accept float\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/Pos/StockService.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Support/ActivityRecorder.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Console\\Command\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: database/seeders/DemoDataSeeder.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: database/seeders/DemoDataSeeder.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Console\\Command\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: database/seeders/RoleAccountSeeder.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Illuminate\\Console\\Command\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: database/seeders/SuperAdminSeeder.php

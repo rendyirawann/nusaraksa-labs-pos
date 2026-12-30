@@ -88,6 +88,12 @@ return [
     'faker_locale' => env('APP_FAKER_LOCALE', 'id_ID'),
 
     /*
+    | Isi data demo (toko Kedai Senja + riwayat transaksi) saat db:seed di
+    | production. Di luar production data demo selalu diisi.
+    */
+    'seed_demo' => (bool) env('SEED_DEMO', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------

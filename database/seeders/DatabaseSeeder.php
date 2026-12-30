@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             RoleAccountSeeder::class,
         ]);
 
-        if (! app()->isProduction() || filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOL)) {
+        if (! app()->isProduction() || config('app.seed_demo')) {
             $this->call(DemoDataSeeder::class);
         }
     }
