@@ -50,9 +50,10 @@ return [
         'X-CSRF-TOKEN',
         'X-XSRF-TOKEN',
         'X-Socket-Id',
+        'X-Tenant-ID',
     ],
 
-    'exposed_headers' => [],
+    'exposed_headers' => ['Retry-After'],
 
     'max_age' => 600,
 

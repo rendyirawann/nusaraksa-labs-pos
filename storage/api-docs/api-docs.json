@@ -1,0 +1,1530 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Nusaraksa Labs POS API",
+        "description": "API Nusaraksa Labs POS untuk aplikasi Android dan integrasi.\n\nLogin lewat `POST /auth/login`, lalu klik **Authorize** dan isi token. Superadmin wajib menambahkan header `X-Tenant-ID`. Semua nominal uang dalam rupiah (integer).",
+        "contact": {
+            "name": "Nusaraksa Labs"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8881/api/v1",
+            "description": "Server aplikasi"
+        }
+    ],
+    "paths": {
+        "/auth/login": {
+            "post": {
+                "tags": [
+                    "Autentikasi"
+                ],
+                "summary": "Login dan dapatkan token",
+                "operationId": "985cd5203e2d0a820e113f2f4fdb2847",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "kasir@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "admin123"
+                                    },
+                                    "device_name": {
+                                        "type": "string",
+                                        "example": "Samsung A15"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil: {token, token_type, user, tenant}",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Envelope"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    },
+                    "429": {
+                        "description": "Terlalu banyak percobaan"
+                    }
+                }
+            }
+        },
+        "/auth/me": {
+            "get": {
+                "tags": [
+                    "Autentikasi"
+                ],
+                "summary": "Profil user & toko aktif",
+                "operationId": "e339e0e74860c0647fd1d41bbbbc13b2",
+                "responses": {
+                    "200": {
+                        "description": "{user, tenant}",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Envelope"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthenticated"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "tags": [
+                    "Autentikasi"
+                ],
+                "summary": "Cabut token yang sedang dipakai",
+                "operationId": "a05022a34eef599e04fb0a5254375b84",
+                "responses": {
+                    "200": {
+                        "description": "Berhasil keluar"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/categories": {
+            "get": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Daftar kategori aktif",
+                "operationId": "b3cd15b654f4565c1bb116d74eacd227",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "[{id, name, slug, products_count}]"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/products": {
+            "get": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Daftar produk (berhalaman)",
+                "operationId": "691e35fbecd0f8f997b52a7f160671e6",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "available",
+                        "in": "query",
+                        "description": "1 = hanya yang tersedia",
+                        "schema": {
+                            "type": "integer",
+                            "enum": [
+                                0,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 100
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Produk + meta halaman"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/products/{product}/availability": {
+            "patch": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Tandai produk tersedia / habis",
+                "operationId": "c901cddd5eb34248bd177d5f1ef34956",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "product",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "is_available": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Produk"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/tables": {
+            "get": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Daftar meja beserta status terisi",
+                "operationId": "bf144a4183ba881dc1647dd33df9435b",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "[{id, code, area, capacity, is_occupied}]"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/customers": {
+            "get": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Cari pelanggan (maks 20)",
+                "operationId": "53eccbb93a1358371e76583fed59ee87",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "[{id, name, phone}]"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Katalog"
+                ],
+                "summary": "Tambah pelanggan",
+                "operationId": "b41d1864b16a351d046643dda9ceb827",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Pelanggan"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/dashboard": {
+            "get": {
+                "tags": [
+                    "Dashboard & laporan"
+                ],
+                "summary": "Ringkasan hari ini, target, 7 hari terakhir",
+                "operationId": "07d2d0f81b9051bfc2a937097221e0ce",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Ringkasan"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/reports/sales": {
+            "get": {
+                "tags": [
+                    "Dashboard & laporan"
+                ],
+                "summary": "Laporan penjualan dalam rentang tanggal",
+                "operationId": "ea34abcb28312826c0f81a97c4d600d1",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "{summary, daily, payment_methods, hourly}"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/reports/items": {
+            "get": {
+                "tags": [
+                    "Dashboard & laporan"
+                ],
+                "summary": "Penjualan per produk",
+                "operationId": "9d7dedc06dabcb3de2a01d077e24a597",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "[{product_id, name, quantity, revenue, cost, profit}]"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/expenses": {
+            "get": {
+                "tags": [
+                    "Shift & pengeluaran"
+                ],
+                "summary": "Daftar pengeluaran",
+                "operationId": "02dd0399645db746ef68a9bcdab69338",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "date_from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pengeluaran + meta halaman"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Shift & pengeluaran"
+                ],
+                "summary": "Catat pengeluaran",
+                "operationId": "c751fc8afec0e421ff4180beb6d02e87",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "category": {
+                                        "type": "string",
+                                        "enum": [
+                                            "ingredients",
+                                            "salary",
+                                            "utilities",
+                                            "rent",
+                                            "supplies",
+                                            "marketing",
+                                            "other"
+                                        ]
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": "integer"
+                                    },
+                                    "from_cash_drawer": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Pengeluaran"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/kitchen/orders": {
+            "get": {
+                "tags": [
+                    "Dapur"
+                ],
+                "summary": "Pesanan aktif untuk dapur (terlama dulu)",
+                "operationId": "497ae2dcf47d915aea6d39df7302a78d",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "[Order]"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/kitchen/items/{item}": {
+            "patch": {
+                "tags": [
+                    "Dapur"
+                ],
+                "summary": "Ubah status satu item",
+                "operationId": "056e1e64de61b9e221a9cfa367c4651b",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "item",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "queued",
+                                            "cooking",
+                                            "ready",
+                                            "served"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/kitchen/orders/{order}": {
+            "patch": {
+                "tags": [
+                    "Dapur"
+                ],
+                "summary": "Ubah status semua item pesanan",
+                "operationId": "4e177a0510761e7b8bfbd1e05641dec5",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "queued",
+                                            "cooking",
+                                            "ready",
+                                            "served"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/health": {
+            "get": {
+                "tags": [
+                    "Autentikasi"
+                ],
+                "summary": "Cek server hidup",
+                "operationId": "a9350d31e40f36b28d41856e229ab2b8",
+                "responses": {
+                    "200": {
+                        "description": "{app, version, time}"
+                    }
+                }
+            }
+        },
+        "/meta": {
+            "get": {
+                "tags": [
+                    "Autentikasi"
+                ],
+                "summary": "Semua enum beserta label",
+                "operationId": "cc840a1c8929d1eb2091700557ef12c3",
+                "responses": {
+                    "200": {
+                        "description": "Enum"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders": {
+            "get": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Daftar pesanan (terbaru dulu)",
+                "operationId": "5894f7ae19272fefaf73e3a6f9d9782d",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "running",
+                                "completed",
+                                "cancelled",
+                                "all"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "No. invoice / nama pelanggan",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pesanan + meta halaman"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Buat pesanan (idempoten dengan client_txn_id)",
+                "operationId": "fccc497d8bcac727afdc854cf0521698",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/components/schemas/OrderItemInput"
+                                        }
+                                    },
+                                    "order_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "dine_in",
+                                            "take_away",
+                                            "delivery"
+                                        ]
+                                    },
+                                    "dining_table_id": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "customer_id": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "customer_name": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "promo_code": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "pay_now": {
+                                        "type": "boolean"
+                                    },
+                                    "payment_method": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "cash",
+                                            "qris",
+                                            "transfer",
+                                            "card"
+                                        ]
+                                    },
+                                    "paid_amount": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "client_txn_id": {
+                                        "type": "string",
+                                        "format": "uuid",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "items",
+                                    "order_type"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Pesanan"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/preview": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Hitung total & cek promo tanpa menyimpan",
+                "operationId": "5cdd7d2602bb3ea8dc39d918fccc08f8",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/components/schemas/OrderItemInput"
+                                        }
+                                    },
+                                    "promo_code": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "{subtotal, discount, service_charge, tax, total, promo}"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/{order}": {
+            "get": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Detail pesanan",
+                "operationId": "f4375fed7d76265a3325423e2534e437",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/{order}/items": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Tambah item ke pesanan belum bayar",
+                "operationId": "1818f8087693ae5691c1716b0b77cd61",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/components/schemas/OrderItemInput"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/{order}/pay": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Bayar pesanan",
+                "operationId": "7b745ccb1fe04b1d036cbccfdab8b932",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "payment_method": {
+                                        "type": "string",
+                                        "enum": [
+                                            "cash",
+                                            "qris",
+                                            "transfer",
+                                            "card"
+                                        ]
+                                    },
+                                    "paid_amount": {
+                                        "type": "integer",
+                                        "description": "Wajib untuk tunai, >= total",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan lunas"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/{order}/complete": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Tandai pesanan selesai",
+                "operationId": "93d958cf980dd7b8655b2d235c5bc34b",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/orders/{order}/cancel": {
+            "post": {
+                "tags": [
+                    "Pesanan"
+                ],
+                "summary": "Batalkan pesanan (stok & promo dikembalikan)",
+                "operationId": "9eb23475633411faeb07b359069f8d4b",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "order",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reason": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Pesanan"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/profile": {
+            "put": {
+                "tags": [
+                    "Profil"
+                ],
+                "summary": "Ubah nama & nomor WhatsApp",
+                "operationId": "a09c307c84fa858af3701d419ba3e2b5",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "no_wa": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "User"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/profile/password": {
+            "put": {
+                "tags": [
+                    "Profil"
+                ],
+                "summary": "Ganti kata sandi",
+                "operationId": "f40e1ee7581b52eb1ab09e30a97de091",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "current_password": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Berhasil"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/shifts/current": {
+            "get": {
+                "tags": [
+                    "Shift & pengeluaran"
+                ],
+                "summary": "Shift yang sedang berjalan milik user",
+                "operationId": "c572d99796bf7bea86f1ace1f5a0063a",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "{shift, summary} atau null"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/shifts/open": {
+            "post": {
+                "tags": [
+                    "Shift & pengeluaran"
+                ],
+                "summary": "Buka shift",
+                "operationId": "5e7399f2a79b412813c86fd73cfac536",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "opening_cash": {
+                                        "type": "integer",
+                                        "example": 300000
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Shift"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationError"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/shifts/{shift}/close": {
+            "post": {
+                "tags": [
+                    "Shift & pengeluaran"
+                ],
+                "summary": "Tutup shift dengan hitungan uang fisik",
+                "operationId": "5161b48b1b612ccc2a1384a7d176e04c",
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TenantHeader"
+                    },
+                    {
+                        "name": "shift",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "actual_cash": {
+                                        "type": "integer"
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Shift tertutup"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Envelope": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "example": "success"
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "OK"
+                    },
+                    "data": {
+                        "type": "object"
+                    }
+                }
+            },
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "example": "error"
+                    },
+                    "message": {
+                        "type": "string",
+                        "example": "Data yang dikirim belum valid."
+                    },
+                    "errors": {
+                        "type": "object",
+                        "nullable": true
+                    }
+                }
+            },
+            "OrderItemInput": {
+                "type": "object",
+                "properties": {
+                    "product_id": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "addon_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "example": [
+                            7
+                        ]
+                    },
+                    "notes": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "less ice"
+                    }
+                },
+                "required": [
+                    "product_id",
+                    "quantity"
+                ]
+            }
+        },
+        "responses": {
+            "Forbidden": {
+                "description": "Tidak punya izin atau modul tidak termasuk paket",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                }
+            },
+            "NotFound": {
+                "description": "Data tidak ditemukan",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                }
+            },
+            "Unauthenticated": {
+                "description": "Belum login / token tidak valid",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                }
+            },
+            "ValidationError": {
+                "description": "Validasi gagal",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                }
+            }
+        },
+        "parameters": {
+            "TenantHeader": {
+                "name": "X-Tenant-ID",
+                "in": "header",
+                "description": "Wajib untuk Superadmin: ID toko yang dioperasikan.",
+                "required": false,
+                "schema": {
+                    "type": "integer"
+                }
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "Sanctum token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Autentikasi"
+        },
+        {
+            "name": "Dashboard & laporan"
+        },
+        {
+            "name": "Katalog"
+        },
+        {
+            "name": "Pesanan"
+        },
+        {
+            "name": "Dapur"
+        },
+        {
+            "name": "Shift & pengeluaran"
+        },
+        {
+            "name": "Profil"
+        }
+    ]
+}

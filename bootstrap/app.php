@@ -64,6 +64,13 @@ return Application::configure(basePath: dirname(__DIR__))
             $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
         }
 
+        // Toko aktif harus sudah ditetapkan sebelum route model binding, supaya
+        // {order}/{product} selalu dicari di dalam toko yang benar.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: \App\Http\Middleware\SetTenantContext::class,
+        );
+
         $middleware->redirectGuestsTo(fn () => route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
