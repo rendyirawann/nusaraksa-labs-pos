@@ -1,0 +1,9 @@
+{
+    "preset": "laravel",
+    "exclude": [
+        "bootstrap/cache",
+        "storage",
+        "public",
+        "nusaraksa-labs-pos-flutter"
+    ]
+}
