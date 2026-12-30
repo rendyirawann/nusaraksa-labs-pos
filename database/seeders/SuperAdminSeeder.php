@@ -2,48 +2,41 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
+use App\Enums\Role;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\PermissionRegistrar;
 
+/**
+ * Akun Superadmin pengelola platform.
+ *
+ * Kata sandi bawaan admin123 sengaja sederhana untuk instalasi awal.
+ * WAJIB diganti setelah login pertama di server production.
+ */
 class SuperAdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    public const EMAIL = 'superadmin@gmail.com';
+
+    public const PASSWORD = 'admin123';
+
     public function run(): void
     {
-        // 1. Reset Cached Roles/Permissions (Wajib agar tidak error cache)
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        // 2. Buat Role 'Superadmin' jika belum ada
-        $role = Role::firstOrCreate(
-            ['name' => 'Superadmin', 'guard_name' => 'web']
-        );
-
-        // 3. Buat User Superadmin
-        // Di dalam file SuperAdminSeeder.php bagian create user
-        $user = User::firstOrCreate(
-            ['email' => 'superadmin@gmail.com'],
+        $user = User::updateOrCreate(
+            ['email' => self::EMAIL],
             [
-                'name'              => 'Super Administrator',
-                'username'          => 'superadmin', // Pastikan username diisi
-                'password'          => Hash::make('12qwaszx123!!@@##'),
-                'no_wa'             => '08123456789',
-                'email_verified_at' => now(),
-                'is_active'         => true,
+                'tenant_id' => null,
+                'name' => 'Super Administrator',
+                'username' => 'superadmin',
+                'password' => self::PASSWORD,
+                'no_wa' => '081200000000',
+                'is_active' => true,
             ]
         );
+        $user->forceFill(['email_verified_at' => $user->email_verified_at ?? now()])->save();
+        $user->syncRoles([Role::Superadmin->value]);
 
-        // 4. Assign Role Superadmin ke User tersebut
-        if (!$user->hasRole('Superadmin')) {
-            $user->assignRole($role);
-        }
-
-        $this->command->info('User Superadmin berhasil dibuat!');
-        $this->command->info('Email: superadmin@gmail.com');
-        $this->command->info('Pass : 12qwaszx123!!@@##');
+        $this->command?->info('Superadmin: ' . self::EMAIL . ' (kata sandi bawaan dari seeder, segera ganti di production)');
     }
 }

@@ -8,15 +8,26 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Cog\Contracts\Ban\Bannable as BannableContract;
 use Cog\Laravel\Ban\Traits\Bannable;
-use Illuminate\Database\Eloquent\Concerns\HasUuids; // 1. Ini penawar errornya
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
 
+/**
+ * Pengguna aplikasi. Superadmin tidak terikat tenant; peran lain selalu milik satu tenant.
+ *
+ * @property string $id
+ * @property int|null $tenant_id
+ * @property string $name
+ * @property string $email
+ * @property bool $is_active
+ * @property Tenant|null $tenant
+ */
 class User extends Authenticatable implements BannableContract
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    // 2. Masukkan HasUuids ke dalam use
-    use HasFactory, Notifiable, HasRoles, Bannable, HasUuids;
+    use Bannable, HasApiTokens, HasFactory, HasRoles, HasUuids, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -24,6 +35,7 @@ class User extends Authenticatable implements BannableContract
      * @var list<string>
      */
     protected $fillable = [
+        'tenant_id',
         'name',
         'username',
         'email',
@@ -48,6 +60,8 @@ class User extends Authenticatable implements BannableContract
     protected $hidden = [
         'password',
         'remember_token',
+        'nik',
+        'social_id',
     ];
 
     /**
@@ -129,5 +143,22 @@ class User extends Authenticatable implements BannableContract
     public function getRoleLabelAttribute(): string
     {
         return $this->roles->first()->name ?? 'User';
+    }
+
+    /** @return BelongsTo<Tenant, $this> */
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function isSuperadmin(): bool
+    {
+        return $this->hasRole(\App\Enums\Role::Superadmin->value);
+    }
+
+    /** Pemilik toko (owner) dari tenant-nya. */
+    public function isOwner(): bool
+    {
+        return $this->hasRole(\App\Enums\Role::Owner->value);
     }
 }

@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Support\Brand;
+use App\Support\Tenancy\TenantContext;
+use Illuminate\Database\Eloquent\Model;
 use App\View\Composers\NotificationComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -19,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Resolved once per request (and reset between Octane requests).
         $this->app->scoped(Brand::KEY, fn () => Brand::compute());
+
+        // Toko aktif per request; dipakai TenantScope di semua model operasional.
+        $this->app->scoped(TenantContext::class);
     }
 
     public function boot(): void
@@ -28,6 +33,12 @@ class AppServiceProvider extends ServiceProvider
         $this->configurePasswordPolicy();
         $this->configureRateLimiting();
         $this->shareBranding();
+
+        // Catat N+1 (lazy loading) di luar production tanpa mematahkan halaman lama.
+        Model::preventLazyLoading(! $this->app->isProduction());
+        Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation): void {
+            \Illuminate\Support\Facades\Log::warning("Lazy loading " . $model::class . "::{$relation}");
+        });
     }
 
     /** Force canonical absolute URLs behind TLS in production. */
@@ -43,7 +54,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Superadmin implicitly holds every permission.
         Gate::before(function ($user, $ability) {
-            return $user->hasRole(['Superadmin', 'superadmin']) ? true : null;
+            return $user->hasRole(\App\Enums\Role::Superadmin->value) ? true : null;
         });
     }
 
@@ -60,33 +71,36 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Named limiters used across web.php, auth.php and api.php.
+     * Limiter bernama untuk web.php, auth.php, dan api.php.
      *
-     * Authenticated users are keyed by id so several people behind one office
-     * NAT never throttle each other.
+     * Kunci selalu "nama route|user id" (atau IP untuk tamu), sehingga kuota
+     * dihitung per route: membuka dashboard tidak mengurangi kuota kasir, dan
+     * beberapa kasir di belakang satu NAT tidak saling memblokir. File statis
+     * dilayani web server/Vite dan tidak pernah melewati limiter.
      */
     private function configureRateLimiting(): void
     {
-        $limits = config('security.rate_limits');
+        $limits = config("security.rate_limits");
 
-        RateLimiter::for('web', fn (Request $request) => Limit::perMinute($limits['web'])
-            ->by($request->user()?->id ?: $request->ip()));
+        $key = static fn (Request $request): string => ($request->route()?->getName() ?? $request->path())
+            . "|" . ($request->user()?->getAuthIdentifier() ?: $request->ip());
 
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute($limits['api'])
-            ->by($request->user()?->id ?: $request->ip()));
+        foreach (["web", "public", "poll", "write", "api"] as $name) {
+            RateLimiter::for($name, fn (Request $request) => Limit::perMinute($limits[$name])->by($key($request)));
+        }
 
-        // Writes are cheap to abuse and expensive to serve — keep them tighter.
-        RateLimiter::for('write', fn (Request $request) => Limit::perMinute($limits['write'])
-            ->by($request->user()?->id ?: $request->ip()));
+        // Form publik: ketat per IP agar bot tidak membanjiri pendaftaran/kontak.
+        RateLimiter::for("form", fn (Request $request) => Limit::perMinute($limits["form"])
+            ->by($key($request)));
 
-        RateLimiter::for('login', fn (Request $request) => [
-            Limit::perMinute($limits['login'])
-                ->by(strtolower((string) $request->input('email')) . '|' . $request->ip()),
-            Limit::perMinute($limits['login'] * 4)->by($request->ip()),
+        RateLimiter::for("login", fn (Request $request) => [
+            Limit::perMinute($limits["login"])
+                ->by(strtolower((string) $request->input("email")) . "|" . $request->ip()),
+            Limit::perMinute($limits["login"] * 4)->by("login|" . $request->ip()),
         ]);
 
-        RateLimiter::for('password', fn (Request $request) => Limit::perMinute($limits['password'])
-            ->by(strtolower((string) $request->input('email')) . '|' . $request->ip()));
+        RateLimiter::for("password", fn (Request $request) => Limit::perMinute($limits["password"])
+            ->by(strtolower((string) $request->input("email")) . "|" . $request->ip()));
     }
 
     /** Expose settings + resolved brand identity to every view. */

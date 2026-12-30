@@ -14,9 +14,14 @@ class CreateActivityLogTable extends Migration
             $table->string('event')->nullable(); // Memastikan kolom event juga ada
             $table->text('description');
 
-            // Relasi UUID (Penting untuk sistem kita!)
-            $table->nullableUuidMorphs('subject', 'subject');
-            $table->nullableUuidMorphs('causer', 'causer');
+            // ID disimpan sebagai string: user memakai UUID, sedangkan model POS
+            // (order, produk, dsb.) memakai ID angka. Kolom uuid akan menolak ID angka.
+            $table->string('subject_type')->nullable();
+            $table->string('subject_id', 64)->nullable();
+            $table->index(['subject_type', 'subject_id'], 'subject');
+            $table->string('causer_type')->nullable();
+            $table->string('causer_id', 64)->nullable();
+            $table->index(['causer_type', 'causer_id'], 'causer');
 
             $table->json('properties')->nullable();
             $table->uuid('batch_uuid')->nullable(); // Ini yang tadi bikin bentrok
