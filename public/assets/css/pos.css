@@ -89,6 +89,10 @@
     flex: none;
 }
 
+/* Utilitas yang tidak ada di Bootstrap/Metronic: anak flex boleh menyusut agar text-truncate jalan. */
+.min-w-0 { min-width: 0 !important; }
+.pos-stat > .min-w-0 { flex: 1 1 auto; }
+
 /* Kartu statistik ringkas. */
 .pos-stat {
     border: 1px solid var(--bs-gray-200);
