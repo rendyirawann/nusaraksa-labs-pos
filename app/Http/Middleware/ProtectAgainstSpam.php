@@ -56,14 +56,16 @@ class ProtectAgainstSpam
         }
 
         try {
-            $started = (int) Crypt::decryptString($token);
+            $startedMs = (int) Crypt::decryptString($token);
         } catch (DecryptException) {
             return false;
         }
 
-        $elapsed = now()->getTimestamp() - $started;
+        // Milidetik, bukan detik: pembulatan detik bisa meloloskan kiriman
+        // yang sebenarnya baru ~1 detik setelah form dibuka.
+        $elapsedMs = now()->getTimestampMs() - $startedMs;
 
-        return $elapsed >= $config['min_seconds'] && $elapsed <= $config['max_minutes'] * 60;
+        return $elapsedMs >= $config['min_seconds'] * 1000 && $elapsedMs <= $config['max_minutes'] * 60_000;
     }
 
     private function reject(Request $request, string $layer): Response

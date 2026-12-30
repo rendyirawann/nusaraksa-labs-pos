@@ -20,6 +20,7 @@
 
         <form method="POST" action="{{ route('register') }}">
             @csrf
+            <x-honeypot error-class="d-none" />
 
             <div class="auth-field">
                 <label class="auth-label" for="reg-name">Nama lengkap</label>
@@ -63,7 +64,7 @@
 
         <p class="auth-foot">
             Sudah punya akun?
-            <a href="{{ route('login') }}" class="text-decoration-none" style="color: #a5b4fc;">Masuk di sini</a>
+            <a href="{{ route('login') }}" class="text-decoration-none">Masuk di sini</a>
         </p>
     </div>
 @endsection

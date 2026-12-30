@@ -1,0 +1,80 @@
+/*
+ * Penyesuaian brand Nusaraksa Labs POS untuk halaman login/lupa sandi.
+ * Dimuat setelah app-auth.css. Latar foto + animasi Vanta diganti blok
+ * warna polos bertekstur titik agar ringan di HP.
+ */
+:root {
+    --auth-ink: #1C1B19;
+    --auth-muted: rgba(28, 27, 25, .68);
+    --auth-faint: rgba(28, 27, 25, .5);
+    --auth-glass: #ffffff;
+    --auth-line: #E7E3DC;
+    --auth-splash: #F7F5F1;
+    --auth-field: #ffffff;
+    --auth-field-hover: #ffffff;
+    --auth-panel-veil: transparent;
+}
+
+[data-bs-theme="dark"] {
+    --auth-splash: #101716;
+    --auth-glass: #172120;
+    --auth-line: rgba(255, 255, 255, .1);
+    --auth-field: rgba(255, 255, 255, .05);
+    --auth-field-hover: rgba(255, 255, 255, .08);
+    --auth-panel-veil: transparent;
+}
+
+.auth-bg { display: none; }
+
+.auth-story {
+    --auth-ink: #ffffff;
+    --auth-muted: rgba(255, 255, 255, .74);
+    --auth-faint: rgba(255, 255, 255, .55);
+    position: relative;
+    color: #fff;
+    background-color: #08403D;
+    background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+}
+
+.auth-story__points svg,
+[data-bs-theme="dark"] .auth-story__points svg { stroke: #E3A72F; color: #E3A72F; }
+
+.auth-story__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
+    max-width: 460px;
+}
+
+.auth-story__stats div {
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.auth-story__stats b { display: block; font-size: 1.05rem; font-weight: 600; }
+.auth-story__stats span { font-size: .78rem; color: rgba(255, 255, 255, .68); }
+
+.auth-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+.auth-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 24px 60px -36px rgba(8, 64, 61, .45);
+    animation-duration: .35s;
+}
+
+.auth-submit:hover { background: #0A4F4B; filter: none; transform: none; }
+
+.auth-submit:focus-visible,
+.auth-social a:focus-visible,
+.auth-account:focus-visible,
+.auth-check input:focus-visible { outline-color: #E3A72F; }
+
+.auth-foot a { font-weight: 600; }

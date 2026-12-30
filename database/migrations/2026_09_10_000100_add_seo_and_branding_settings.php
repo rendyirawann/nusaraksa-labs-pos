@@ -27,7 +27,7 @@ return new class extends Migration
             'seo_google_verification' => '',
             // Self-service registration is off by default on an admin panel.
             'allow_registration' => '0',
-            'footer_owner' => 'Rendy Irawan',
+            'footer_owner' => 'Nusaraksa Labs',
             'footer_github' => 'https://github.com/rendyirawann',
             'footer_linkedin' => 'https://linkedin.com/in/rendyirawann',
         ];

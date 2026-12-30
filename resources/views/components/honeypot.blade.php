@@ -7,7 +7,7 @@
     <label for="{{ $spam['honeypot_field'] }}">Jangan isi kolom ini</label>
     <input type="text" id="{{ $spam['honeypot_field'] }}" name="{{ $spam['honeypot_field'] }}" value="" tabindex="-1" autocomplete="off">
 </div>
-<input type="hidden" name="{{ $spam['timestamp_field'] }}" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->getTimestamp()) }}">
+<input type="hidden" name="{{ $spam['timestamp_field'] }}" value="{{ \Illuminate\Support\Facades\Crypt::encryptString((string) now()->getTimestampMs()) }}">
 @if (\App\Support\Security\Turnstile::enabled())
     <div class="cf-turnstile my-3" data-sitekey="{{ config('security.turnstile.site_key') }}" data-theme="light"></div>
     @once

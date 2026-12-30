@@ -15,7 +15,7 @@
 
         @if (session('status'))
             <div class="auth-alert" role="status"
-                style="background: rgba(34,197,94,.14); border-color: rgba(74,222,128,.38); color:#bbf7d0;">
+                style="background:#E6ECDF; border-color:#C9D6BD; color:#46603A;">
                 <i class="ki-outline ki-shield-tick fs-4 mt-1" aria-hidden="true"></i>
                 <span>{{ session('status') }}</span>
             </div>
@@ -30,6 +30,7 @@
 
         <form method="POST" action="{{ route('password.email') }}">
             @csrf
+            <x-honeypot error-class="d-none" />
 
             <div class="auth-field">
                 <label class="auth-label" for="reset-email">Alamat email</label>
@@ -45,7 +46,7 @@
         </form>
 
         <p class="auth-foot">
-            <a href="{{ route('login') }}" class="text-decoration-none" style="color: #a5b4fc;">Kembali ke halaman masuk</a>
+            <a href="{{ route('login') }}" class="text-decoration-none">Kembali ke halaman masuk</a>
         </p>
     </div>
 @endsection

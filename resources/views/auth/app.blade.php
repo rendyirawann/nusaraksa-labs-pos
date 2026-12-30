@@ -5,10 +5,6 @@
     @include('partials.theme-boot')
 
     <script>
-        // Marks when the entry preloader became visible, so app-auth.js can
-        // hold it for exactly 1.2s no matter how fast the page loaded.
-        window.__authPreloadStart = Date.now();
-
         // Click-jacking backstop for browsers that ignore X-Frame-Options.
         if (window.top !== window.self) {
             window.top.location.replace(window.self.location.href);
@@ -17,8 +13,6 @@
 
     @include('partials.meta')
 
-    {{-- The topology background pulls p5 + Vanta from here. --}}
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet"
@@ -26,15 +20,12 @@
 
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/app-auth.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/app-auth.css') }}?v={{ filemtime(public_path('assets/css/app-auth.css')) }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/pos-auth.css') }}?v={{ filemtime(public_path('assets/css/pos-auth.css')) }}" rel="stylesheet" type="text/css" />
 
     <style>
         :root {
             --bs-font-sans-serif: '{{ $brand['font'] }}', system-ui, sans-serif;
-            /* Still artwork behind the animated canvas — also the fallback
-               when the Vanta CDN is unavailable. */
-            --auth-bg-light: url('{{ asset('assets/media/auth/bg11.jpg') }}');
-            --auth-bg-dark: url('{{ asset('assets/media/auth/bg11-dark.jpg') }}');
         }
 
         body,
@@ -49,31 +40,7 @@
 
 <body class="auth-body">
 
-    {{-- Entry preloader: rendered server-side so it is on screen from the
-         very first paint. app-auth.js fades it out after 1.2s; the CSS
-         carries the same timing as a no-JS failsafe. --}}
-    <div id="auth-preloader" role="status" aria-live="polite">
-        <div class="auth-preloader__mark">
-            <span class="auth-preloader__ring" aria-hidden="true"></span>
-            <span class="auth-preloader__ring auth-preloader__ring--alt" aria-hidden="true"></span>
-            <img src="{{ $brand['logo_url'] }}" alt="" width="56" height="56" />
-        </div>
-        <div class="auth-preloader__label">{{ $brand['name'] }}</div>
-        <div class="auth-preloader__bar" aria-hidden="true"><span></span></div>
-        <span class="visually-hidden">Memuat aplikasi…</span>
-    </div>
-
     <div class="auth-shell">
-        <div class="auth-bg" aria-hidden="true"></div>
-
-        {{-- Animated topology background (Vanta + p5), loaded lazily. --}}
-        {{-- Ground colours match --auth-splash so the preloader, the canvas
-             and the dashboard reveal all share one background. The line
-             colour is a step stronger than the accent, because topology
-             draws very thin strokes. --}}
-        <div id="auth-vanta" aria-hidden="true"
-            data-color-light="#4f46e5" data-bg-light="#eef2f8"
-            data-color-dark="#818cf8" data-bg-dark="#0b1120"></div>
 
         <!--begin::Story panel-->
         <section class="auth-story">
@@ -86,23 +53,29 @@
             </a>
 
             <div>
-                <h1 class="auth-story__headline">Kelola operasional dalam satu panel.</h1>
-                <p class="auth-story__lead">{{ $brand['description'] }}</p>
+                <h1 class="auth-story__headline">Buka shift, terima pesanan, tutup laci dengan tenang.</h1>
+                <p class="auth-story__lead">Kasir, dapur, stok, dan laporan toko Anda dalam satu akun.</p>
 
                 <ul class="auth-story__points">
                     <li>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                        Manajemen pengguna, peran, dan hak akses granular
+                        Pesanan langsung muncul di layar dapur
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                        Jejak audit lengkap untuk setiap perubahan data
+                        Stok bahan berkurang otomatis sesuai resep
                     </li>
                     <li>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                        Sesi login terpantau dengan proteksi berlapis
+                        Selisih kas per shift langsung kelihatan
                     </li>
                 </ul>
+
+                <div class="auth-story__stats" aria-hidden="true">
+                    <div><b>Tunai</b><span>hitung kembalian</span></div>
+                    <div><b>QRIS</b><span>dan transfer</span></div>
+                    <div><b>58/80 mm</b><span>struk thermal</span></div>
+                </div>
             </div>
 
             <p class="auth-story__foot mb-0">

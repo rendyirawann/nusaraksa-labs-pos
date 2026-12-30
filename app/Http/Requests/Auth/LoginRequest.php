@@ -6,7 +6,8 @@ use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Cache; // Wajib import Cache
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -59,7 +60,7 @@ class LoginRequest extends FormRequest
         } elseif (is_numeric($loginValue)) {
             $field = 'no_wa';
         } else {
-            $field = 'name'; // Asumsi kolom di DB adalah 'name'
+            $field = 'username'; // kolom unik; nama lengkap tidak unik sehingga tidak dipakai login
         }
 
         // 4. COBA LOGIN
@@ -72,6 +73,12 @@ class LoginRequest extends FormRequest
 
             // Simpan counter baru (Expired 1 hari biar besok reset)
             Cache::put($failCounterKey, $fails, now()->addDay());
+
+            Log::channel('security')->warning('Login web gagal', [
+                'identifier' => Str::mask((string) $loginValue, '*', 3),
+                'fails_today' => $fails,
+                'ip' => $this->ip(),
+            ]);
 
             $lockDuration = 0;
 

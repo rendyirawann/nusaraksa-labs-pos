@@ -71,6 +71,7 @@
         <form method="POST" action="{{ route('login') }}" id="auth-signin-form" novalidate
             data-redirect="{{ route('dashboard') }}">
             @csrf
+            <x-honeypot error-class="auth-error d-block mb-3" />
 
             <div class="auth-field">
                 <label class="auth-label" for="auth-identifier">Email / No. WhatsApp / Username</label>
@@ -133,7 +134,7 @@
         @endif
 
         <p class="auth-foot">
-            Butuh akses? Hubungi administrator sistem Anda.
+            Belum punya akun toko? <a href="{{ route('signup') }}">Coba gratis 14 hari</a>
         </p>
     </div>
 @endsection

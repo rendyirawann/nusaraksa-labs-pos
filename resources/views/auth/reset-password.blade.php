@@ -42,7 +42,7 @@
                         <i class="ki-outline ki-eye-slash fs-4" data-eye-off style="display:none" aria-hidden="true"></i>
                     </button>
                 </div>
-                <span class="auth-error" style="color: rgba(248,250,252,.5);">
+                <span class="auth-hint d-block mt-1">
                     Minimal 8 karakter, mengandung huruf dan angka.
                 </span>
             </div>
@@ -65,7 +65,7 @@
         </form>
 
         <p class="auth-foot">
-            <a href="{{ route('login') }}" class="text-decoration-none" style="color: #a5b4fc;">Kembali ke halaman masuk</a>
+            <a href="{{ route('login') }}" class="text-decoration-none">Kembali ke halaman masuk</a>
         </p>
     </div>
 @endsection

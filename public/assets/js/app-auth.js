@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Authentication screens: entry preloader, animated topology background,
-   saved-account picker, sign-in submit flow and the hand-off into the
+   Authentication screens: optional entry preloader, saved-account picker, sign-in submit flow and the hand-off into the
    dashboard. Vanilla JS, no build step.
    ========================================================================== */
 
@@ -13,19 +12,12 @@
     var ACCOUNTS_KEY = 'app:accounts';
     var ACCOUNTS_MAX = 4;
 
-    var P5_URL = 'https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js';
-    var VANTA_URL = 'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.topology.min.js';
-
     var reduceMotion = false;
 
     try {
         reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch (e) {
         reduceMotion = false;
-    }
-
-    function isDark() {
-        return document.documentElement.getAttribute('data-bs-theme') === 'dark';
     }
 
     /* ----------------------------------------------------------------------
@@ -50,131 +42,6 @@
                 }
             }, reduceMotion ? 0 : 520);
         }, reduceMotion ? 0 : remaining);
-    }
-
-    /* ----------------------------------------------------------------------
-       Animated topology background (Vanta + p5)
-
-       Loaded from a CDN after the preloader, never blocking first paint. Any
-       failure — offline, blocked CDN, CSP — leaves the still image background
-       in place, so the page is never worse off for trying.
-       ---------------------------------------------------------------------- */
-
-    function loadScript(src) {
-        return new Promise(function (resolve, reject) {
-            var tag = document.createElement('script');
-            tag.src = src;
-            tag.async = true;
-            tag.crossOrigin = 'anonymous';
-            tag.onload = resolve;
-            tag.onerror = function () {
-                reject(new Error('failed to load ' + src));
-            };
-            document.head.appendChild(tag);
-        });
-    }
-
-    /**
-     * Drift the background against the pointer.
-     *
-     * Vanta's topology effect ignores the cursor entirely — its draw loop
-     * only walks particles through a flow field baked once at setup, and it
-     * never reads mouseX/mouseY. So the response to the cursor is ours: the
-     * canvas is rendered slightly larger than the viewport and nudged the
-     * opposite way to the pointer, which reads as parallax depth.
-     */
-    function initParallax(host) {
-        if (reduceMotion) {
-            return;
-        }
-
-        var MAX = 26;   // px of travel at the very edge of the viewport
-        var EASE = 0.08;
-
-        var targetX = 0;
-        var targetY = 0;
-        var currentX = 0;
-        var currentY = 0;
-        var ticking = false;
-
-        function step() {
-            currentX += (targetX - currentX) * EASE;
-            currentY += (targetY - currentY) * EASE;
-
-            host.style.transform = 'translate3d(' +
-                (currentX * -MAX).toFixed(2) + 'px,' +
-                (currentY * -MAX).toFixed(2) + 'px,0)';
-
-            if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
-                window.requestAnimationFrame(step);
-            } else {
-                ticking = false;
-            }
-        }
-
-        window.addEventListener('mousemove', function (event) {
-            targetX = (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-            targetY = (event.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-
-            if (!ticking) {
-                ticking = true;
-                window.requestAnimationFrame(step);
-            }
-        }, { passive: true });
-    }
-
-    function initVanta() {
-        var host = document.getElementById('auth-vanta');
-
-        if (!host || reduceMotion) {
-            return;
-        }
-
-        // A phone repainting a full-screen canvas costs battery for a
-        // background people look at for seconds; the still image is enough.
-        if (window.innerWidth < 768) {
-            return;
-        }
-
-        var dark = isDark();
-        var color = host.getAttribute(dark ? 'data-color-dark' : 'data-color-light') || '#6366f1';
-        var background = host.getAttribute(dark ? 'data-bg-dark' : 'data-bg-light') || '#eef2f8';
-
-        // Downloading starts immediately (p5 is ~1MB) but the canvas is only
-        // revealed once the preloader has cleared, so the two never overlap.
-        var revealAt = (window.__authPreloadStart || Date.now()) + PRELOAD_MS + 120;
-
-        loadScript(P5_URL)
-            .then(function () {
-                return loadScript(VANTA_URL);
-            })
-            .then(function () {
-                if (!window.VANTA || !window.VANTA.TOPOLOGY || !window.p5) {
-                    return;
-                }
-
-                window.__vantaEffect = window.VANTA.TOPOLOGY({
-                    el: host,
-                    p5: window.p5,
-                    mouseControls: false,
-                    touchControls: false,
-                    gyroControls: false,
-                    minHeight: 200,
-                    minWidth: 200,
-                    scale: 1,
-                    scaleMobile: 1,
-                    color: color,
-                    backgroundColor: background
-                });
-
-                window.setTimeout(function () {
-                    host.classList.add('is-on');
-                    initParallax(host);
-                }, Math.max(0, revealAt - Date.now()));
-            })
-            .catch(function () {
-                /* Still background stays — nothing to do. */
-            });
     }
 
     /* ----------------------------------------------------------------------
@@ -390,7 +257,7 @@
             run: function (steps, onDone) {
                 el.classList.add('is-on');
 
-                var perStep = reduceMotion ? 60 : 420;
+                var perStep = reduceMotion ? 40 : 140;
 
                 steps.forEach(function (text, index) {
                     timers.push(window.setTimeout(function () {
@@ -553,7 +420,8 @@
                             return;
                         }
 
-                        var message = (errors.email && errors.email[0])
+                        var message = (errors.form && errors.form[0])
+                            || (errors.email && errors.email[0])
                             || (errors.password && errors.password[0])
                             || result.data.message
                             || 'Login gagal. Periksa kembali kredensial Anda.';
@@ -605,9 +473,6 @@
         initPasswordToggle();
         initAccounts();
         initSignIn();
-
-        // Kicked off straight away; it reveals itself after the preloader.
-        initVanta();
     }
 
     if (document.readyState === 'loading') {

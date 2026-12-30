@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -35,6 +36,8 @@ class AuthenticatedSessionController extends Controller
         $user = Auth::user();
 
         if ($this->isLockedOut($user)) {
+            Log::channel('security')->warning('Login web ditolak: akun dibekukan/nonaktif', ['user_id' => $user->id, 'ip' => $request->ip()]);
+
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -56,6 +59,7 @@ class AuthenticatedSessionController extends Controller
         ])->save();
 
         ActivityRecorder::loggedIn();
+        Log::channel('security')->info('Login web berhasil', ['user_id' => $user->id, 'ip' => $request->ip()]);
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -72,6 +76,7 @@ class AuthenticatedSessionController extends Controller
     {
         // Recorded before the guard forgets who was acting.
         ActivityRecorder::loggedOut();
+        Log::channel('security')->info('Logout web', ['user_id' => $request->user()?->id, 'ip' => $request->ip()]);
 
         Auth::guard('web')->logout();
         $request->session()->invalidate();
