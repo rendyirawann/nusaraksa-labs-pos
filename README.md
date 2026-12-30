@@ -1,59 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Nusaraksa Labs POS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi kasir (point of sale) berbasis cloud untuk kafe, resto, bakery, dan toko. Satu instalasi
+melayani banyak toko (multi-tenant). Setiap toko memilih paket langganan yang membuka modul tertentu:
+kasir, layar dapur, katalog, meja, promo, pelanggan, stok bahan, pengeluaran, laporan, dan staf.
 
-## About Laravel
+Isi repositori:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Situs produk** di `/`: halaman produk, harga paket, dan pendaftaran toko di `/daftar`
+  (masa coba 14 hari).
+- **Panel admin** di `/admin`: panel toko (kasir, dapur, pesanan, shift, katalog, stok, laporan,
+  langganan) dan panel platform untuk Superadmin (toko, paket, pengajuan langganan, pengguna).
+- **API v1** di `/api/v1` (Sanctum) untuk aplikasi Android, dengan Swagger di `/api/documentation`.
+- **Aplikasi Android** (Flutter) di [`nusaraksa-labs-pos-flutter/`](nusaraksa-labs-pos-flutter/README.md).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Kebutuhan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.4 dengan ekstensi `pdo_pgsql` (minimal PHP 8.2 menurut `composer.json`)
+- Composer 2
+- PostgreSQL
+- Node.js 20+ dan npm
+- Opsional: Flutter (untuk tab aplikasi mobile di `start-dev.bat`), Windows Terminal
 
-## Learning Laravel
+## Mulai cepat (Windows)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bat
+start-dev.bat
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Skrip ini memeriksa PHP, Composer, npm, dan PostgreSQL, menyalin `.env.example` ke `.env` bila belum
+ada, menjalankan `composer install`, membangun aset bila `public/build` belum ada, membuat
+`public/storage`, menjalankan migrasi, lalu seed hanya bila database masih kosong
+(`php artisan db:seed-if-empty`). Setelah itu dibuka beberapa tab: web (`http://127.0.0.1:8881`),
+queue worker, log, aplikasi Flutter versi web (`http://127.0.0.1:5174`), dan shell.
 
-## Laravel Sponsors
+| Opsi | Fungsi |
+|---|---|
+| `--fresh` | `migrate:fresh --seed`: semua tabel dihapus dan data demo dibuat ulang |
+| `--no-mobile` | tanpa tab Flutter |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Bila `.env` baru dibuat, isi `DB_PASSWORD` (dan `DB_PORT` bila PostgreSQL tidak di 5432), lalu jalankan
+ulang skripnya.
 
-### Premium Partners
+## Langkah manual
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# isi DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD di .env, lalu buat database-nya
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+npm install
+npm run build            # atau: npm run dev (Vite) saat mengubah situs publik
+php artisan serve --host=127.0.0.1 --port=8881
+php artisan queue:work --tries=3   # terminal terpisah
+```
 
-## Contributing
+`.env.example` memakai port 5432 dan database `nusaraksa_labs_pos`; sesuaikan dengan PostgreSQL Anda.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun bawaan (seeder)
 
-## Code of Conduct
+Semua kata sandi `admin123`. Hanya untuk lokal; di server ganti segera setelah seed pertama.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Email | Peran | Keterangan |
+|---|---|---|
+| `superadmin@gmail.com` | Superadmin | Pengelola platform, bisa mengoperasikan toko mana pun |
+| `owner@gmail.com` | owner | Pemilik toko demo "Kedai Senja" (kode `DEMO001`) |
+| `admin@gmail.com` | admin | Admin toko |
+| `kasir@gmail.com` | kasir | Kasir |
+| `kitchen@gmail.com` | kitchen | Layar dapur |
 
-## Security Vulnerabilities
+Di luar production, seeder juga mengisi katalog dan riwayat transaksi demo (`DemoDataSeeder`).
+Harga paket di `PlanSeeder` (Basic Rp149.000, Business Rp299.000, Custom berdasarkan permintaan) adalah nilai awal
+yang masih perlu dikonfirmasi pemilik produk.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Perintah harian
 
-## License
+```bash
+php artisan test                  # 90 test, SQLite memori
+vendor/bin/pint                   # format kode (preset laravel)
+vendor/bin/phpstan analyse        # Larastan level 5
+php artisan l5-swagger:generate   # perbarui dokumentasi Swagger
+php artisan subscriptions:expire  # tandai toko yang masa aktifnya habis (dijadwalkan 00:10)
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Lapisan aplikasi, multi-tenant, alur pesanan, shift, stok, langganan |
+| [docs/DATABASE.md](docs/DATABASE.md) | ERD dan penjelasan tabel domain |
+| [docs/API.md](docs/API.md) | Kontrak API v1 untuk aplikasi Android |
+| [docs/SECURITY.md](docs/SECURITY.md) | Kontrol keamanan dan pengaturan wajib di server |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Langkah rilis ke server dan build APK |
+| [CHANGELOG.md](CHANGELOG.md) | Riwayat perubahan |
+| [CLAUDE.md](CLAUDE.md) | Aturan project untuk asisten AI (Claude Code + Laravel Boost) |
+
+## Lisensi
+
+Proprietary. Hak cipta Nusaraksa Labs.
