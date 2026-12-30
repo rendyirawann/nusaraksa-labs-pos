@@ -23,3 +23,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .playwright-mcp/
+
+# Agen AI: settings lokal tidak di-commit
+/.claude/settings.local.json

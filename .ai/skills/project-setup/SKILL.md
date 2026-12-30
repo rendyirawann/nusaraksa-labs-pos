@@ -22,7 +22,7 @@ Rujukan implementasi di project ini (Nusaraksa Labs POS):
 | Blokir URL mencurigakan | `app/Http/Middleware/BlockSuspiciousRequests.php` |
 | Rate limiter per-route | `app/Providers/AppServiceProvider.php` (`configureRateLimiting`) |
 | Anti spam (honeypot + time-trap) | `app/Http/Middleware/ProtectAgainstSpam.php`, `resources/views/components/honeypot.blade.php` |
-| SEO | `config/seo.php`, `resources/views/partials/seo.blade.php`, `app/Http/Controllers/SitemapController.php` |
+| SEO | `config/seo.php`, `resources/views/partials/seo.blade.php`, `app/Http/Controllers/Frontend/SeoController.php` |
 | Halaman error | `resources/views/errors/` |
 | Branding | `public/logo*.svg`, `public/favicon*`, `app/Support/Brand.php` |
 
