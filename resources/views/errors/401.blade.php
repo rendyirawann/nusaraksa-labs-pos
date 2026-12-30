@@ -1,7 +1,6 @@
 @extends('errors.layout')
 
-@section('title', 'Belum Terautentikasi')
-
+@section('title', 'Perlu masuk terlebih dahulu')
 @section('code', '401')
-@section('heading', 'Belum Terautentikasi')
-@section('message', 'Anda perlu masuk terlebih dahulu untuk mengakses halaman ini.')
+@section('heading', 'Perlu masuk terlebih dahulu')
+@section('message', 'Halaman ini hanya bisa dibuka setelah Anda masuk.')

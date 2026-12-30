@@ -1,7 +1,6 @@
 @extends('errors.layout')
 
-@section('title', 'Terjadi Kesalahan')
-
+@section('title', 'Terjadi kesalahan pada server')
 @section('code', '500')
-@section('heading', 'Terjadi Kesalahan')
-@section('message', 'Server mengalami kendala saat memproses permintaan Anda. Tim kami sudah diberi tahu.')
+@section('heading', 'Terjadi kesalahan pada server')
+@section('message', 'Ada yang tidak beres di sisi kami. Kesalahan ini sudah tercatat. Coba lagi beberapa saat lagi.')

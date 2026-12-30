@@ -1,70 +1,199 @@
+{{--
+    Layout halaman error mandiri: CSS inline, logo SVG inline, tanpa @vite,
+    tanpa query database, tanpa sesi. Tetap tampil walau build aset, database,
+    atau cache sedang bermasalah.
+
+    Section: title, code, heading, message, (opsional) action.
+--}}
+@php
+    $appName = config('app.name', 'Nusaraksa Labs POS');
+    $home = url('/');
+    $previous = url()->previous();
+    $back = $previous !== url()->current() ? $previous : $home;
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id">
 
 <head>
-    @include('partials.theme-boot')
-
-    @include('partials.meta')
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family={{ str_replace(' ', '+', $brand['font']) }}:wght@400;600;700;800&display=swap" />
-
-    <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/app-auth.css') }}" rel="stylesheet" type="text/css" />
-
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#08403D" />
+    <title>@yield('title') | {{ $appName }}</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
     <style>
-        :root {
-            --auth-bg-light: url('{{ asset('assets/media/auth/bg11.jpg') }}');
-            --auth-bg-dark: url('{{ asset('assets/media/auth/bg11-dark.jpg') }}');
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: '{{ $brand['font'] }}', system-ui, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            background: #F7F5F1;
+            color: #1C1B19;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .error-code {
-            font-size: clamp(3.5rem, 12vw, 6rem);
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -.04em;
-            margin: 0 0 8px;
-            background: linear-gradient(135deg, #818cf8, #e879f9);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 48px 20px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #1C1B19;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            min-height: 44px;
+        }
+
+        .brand svg {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+        }
+
+        .code {
+            margin: 40px 0 0;
+            color: #57534E;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        h1 {
+            margin: 8px 0 0;
+            font-size: 32px;
+            line-height: 1.15;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+
+        p.msg {
+            margin: 16px 0 0;
+            color: #57534E;
+            font-size: 17px;
+            max-width: 32rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 20px;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: 0;
+            transition: background-color 150ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .btn-primary {
+            background: #08403D;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1C4543;
+        }
+
+        .btn-secondary {
+            background: #FDFCFA;
+            color: #1C1B19;
+            box-shadow: inset 0 0 0 1px rgba(28, 27, 25, .14);
+        }
+
+        .btn-secondary:hover {
+            background: #EFEBE4;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #0E6B66;
+            outline-offset: 2px;
+        }
+
+        footer {
+            padding: 24px 20px;
+            border-top: 1px solid rgba(28, 27, 25, .08);
+            color: #57534E;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+        }
+
+        ::selection {
+            background: rgba(14, 107, 102, .18);
         }
     </style>
 </head>
 
-<body class="auth-body">
-    <div class="auth-shell" style="grid-template-columns: 1fr;">
-        <div class="auth-bg" aria-hidden="true"></div>
+<body>
+    <main>
+        <div class="wrap">
+            <a href="{{ $home }}" class="brand" aria-label="{{ $appName }}, ke beranda">
+                <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                    <rect width="512" height="512" rx="116" fill="#0E6B66"/><path d="M178 104H334Q356 104 356 126V400L331 380L306 400L281 380L256 400L231 380L206 400L181 380L156 400V126Q156 104 178 104Z" fill="#FFFFFF"/><rect x="192" y="150" width="128" height="22" rx="11" fill="#0E6B66" fill-opacity=".9"/><rect x="192" y="196" width="88" height="22" rx="11" fill="#0E6B66" fill-opacity=".45"/><rect x="192" y="242" width="104" height="22" rx="11" fill="#0E6B66" fill-opacity=".45"/><rect x="192" y="306" width="72" height="26" rx="13" fill="#0E6B66"/><circle cx="303" cy="319" r="19" fill="#E3A72F"/>
+                </svg>
+                <span>{{ $appName }}</span>
+            </a>
 
-        <main class="auth-panel">
-            <div class="auth-card text-center">
-                <img src="{{ $brand['logo_url'] }}" alt="" width="56" height="56"
-                    style="border-radius: 16px; margin: 0 auto 20px; display: block;" />
+            <p class="code">Kode @yield('code')</p>
+            <h1>@yield('heading')</h1>
+            <p class="msg">@yield('message')</p>
 
-                <p class="error-code">@yield('code')</p>
-                <h1 class="auth-card__title">@yield('heading')</h1>
-                <p class="auth-card__subtitle mb-0">@yield('message')</p>
-
-                <div class="auth-separator">{{ $brand['name'] }}</div>
-
-                <a href="{{ url()->previous() !== url()->current() ? url()->previous() : url('/') }}"
-                    class="auth-submit d-inline-block text-decoration-none">Kembali</a>
-
-                <p class="auth-foot mb-0">
-                    &copy; {{ now()->year }} {{ $brand['owner'] }}
-                </p>
+            <div class="actions">
+                @hasSection('action')
+                    @yield('action')
+                @else
+                    <a href="{{ $home }}" class="btn btn-primary">Ke beranda</a>
+                @endif
+                <a href="{{ $back }}" class="btn btn-secondary" onclick="if (history.length > 1) { history.back(); return false; }">Kembali</a>
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
 
-    @include('partials._rt')
+    <footer>&copy; {{ now()->year }} {{ config('app.name', 'Nusaraksa Labs POS') }} &middot; Nusaraksa Labs</footer>
 </body>
 
 </html>
