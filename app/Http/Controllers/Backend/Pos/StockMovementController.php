@@ -59,7 +59,7 @@ class StockMovementController extends Controller
 
         return DataTables::eloquent($query)
             ->filterColumn('notes', function ($q, string $keyword) {
-                $like = '%' . mb_strtolower($keyword) . '%';
+                $like = '%'.mb_strtolower($keyword).'%';
                 $q->where(fn ($w) => $w->whereRaw('LOWER(stock_movements.notes) LIKE ?', [$like])
                     ->orWhereHas('ingredient', fn ($i) => $i->whereRaw('LOWER(name) LIKE ?', [$like])));
             })
@@ -104,7 +104,7 @@ class StockMovementController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Stok ' . $ingredient->name . ' sekarang ' . $this->number((float) $movement->stock_after) . ' ' . $ingredient->unit . '.',
+            'message' => 'Stok '.$ingredient->name.' sekarang '.$this->number((float) $movement->stock_after).' '.$ingredient->unit.'.',
             'ingredient_id' => $ingredient->id,
             'stock' => (float) $movement->stock_after,
         ]);

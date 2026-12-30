@@ -54,7 +54,7 @@ class ExpenseController extends Controller
         $total = (int) (clone $query)->sum('amount');
 
         return DataTables::eloquent($query)
-            ->filterColumn('description', fn ($q, string $keyword) => $q->whereRaw('LOWER(expenses.description) LIKE ?', ['%' . mb_strtolower($keyword) . '%']))
+            ->filterColumn('description', fn ($q, string $keyword) => $q->whereRaw('LOWER(expenses.description) LIKE ?', ['%'.mb_strtolower($keyword).'%']))
             ->addColumn('category_label', fn (Expense $e) => $e->category->label())
             ->addColumn('user_name', fn (Expense $e) => $e->user?->name)
             ->addColumn('date', fn (Expense $e) => $e->spent_at?->translatedFormat('d M Y'))

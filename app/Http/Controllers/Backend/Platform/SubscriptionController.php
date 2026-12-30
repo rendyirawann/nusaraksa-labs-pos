@@ -12,6 +12,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 
 /**
@@ -53,40 +54,40 @@ class SubscriptionController extends Controller
             ->filter(function (Builder $q) use ($request) {
                 $keyword = mb_strtolower(trim((string) $request->input('search.value')));
                 if ($keyword !== '') {
-                    $like = '%' . $keyword . '%';
+                    $like = '%'.$keyword.'%';
                     $q->where(fn (Builder $w) => $w
                         ->whereHas('tenant', fn (Builder $t) => $t->withTrashed()->whereRaw('LOWER(name) LIKE ?', [$like])->orWhereRaw('LOWER(code) LIKE ?', [$like]))
                         ->orWhereRaw('LOWER(subscriptions.payment_reference) LIKE ?', [$like]));
                 }
             })
-            ->addColumn('requested', fn (Subscription $s) => '<div>' . e($s->created_at->translatedFormat('d M Y')) . '</div><div class="text-muted fs-7">' . e($s->created_at->format('H.i')) . ' &middot; ' . e($s->requester?->name ?? 'Platform') . '</div>')
+            ->addColumn('requested', fn (Subscription $s) => '<div>'.e($s->created_at->translatedFormat('d M Y')).'</div><div class="text-muted fs-7">'.e($s->created_at->format('H.i')).' &middot; '.e($s->requester?->name ?? 'Platform').'</div>')
             ->addColumn('store', function (Subscription $s) {
                 if (! $s->tenant) {
                     return '-';
                 }
                 $name = e($s->tenant->name);
-                $link = $s->tenant->deleted_at ? $name . ' <span class="badge badge-light">Dihapus</span>' : '<a href="' . e(route('platform.tenants.show', $s->tenant_id)) . '" class="fw-semibold text-gray-900 text-hover-primary">' . $name . '</a>';
+                $link = $s->tenant->deleted_at ? $name.' <span class="badge badge-light">Dihapus</span>' : '<a href="'.e(route('platform.tenants.show', $s->tenant_id)).'" class="fw-semibold text-gray-900 text-hover-primary">'.$name.'</a>';
 
-                return $link . '<div class="text-muted fs-7 pos-num">' . e($s->tenant->code) . '</div>';
+                return $link.'<div class="text-muted fs-7 pos-num">'.e($s->tenant->code).'</div>';
             })
-            ->addColumn('plan_name', fn (Subscription $s) => e($s->plan?->name ?? '-') . '<div class="text-muted fs-7">' . (int) $s->period_months . ' bulan</div>')
-            ->addColumn('amount_fmt', fn (Subscription $s) => '<span class="fw-semibold">' . PosBadge::rupiah($s->amount) . '</span>')
-            ->addColumn('payment', fn (Subscription $s) => e($s->payment_method ? ucfirst($s->payment_method) : '-') . ($s->payment_reference ? '<div class="text-muted fs-7 text-break">' . e($s->payment_reference) . '</div>' : ''))
+            ->addColumn('plan_name', fn (Subscription $s) => e($s->plan?->name ?? '-').'<div class="text-muted fs-7">'.(int) $s->period_months.' bulan</div>')
+            ->addColumn('amount_fmt', fn (Subscription $s) => '<span class="fw-semibold">'.PosBadge::rupiah($s->amount).'</span>')
+            ->addColumn('payment', fn (Subscription $s) => e($s->payment_method ? ucfirst($s->payment_method) : '-').($s->payment_reference ? '<div class="text-muted fs-7 text-break">'.e($s->payment_reference).'</div>' : ''))
             ->addColumn('status_badge', fn (Subscription $s) => PosBadge::subscription($s->status)
-                . ($s->notes ? '<div class="text-muted fs-8 mt-1" title="' . e($s->notes) . '">' . e(\Illuminate\Support\Str::limit($s->notes, 60)) . '</div>' : ''))
+                .($s->notes ? '<div class="text-muted fs-8 mt-1" title="'.e($s->notes).'">'.e(Str::limit($s->notes, 60)).'</div>' : ''))
             ->addColumn('action', function (Subscription $s) {
                 if ($s->status !== SubscriptionStatus::Pending) {
-                    return $s->ends_at ? '<span class="text-muted fs-7">s.d. ' . e($s->ends_at->translatedFormat('d M Y')) . '</span>' : '';
+                    return $s->ends_at ? '<span class="text-muted fs-7">s.d. '.e($s->ends_at->translatedFormat('d M Y')).'</span>' : '';
                 }
 
                 $name = e($s->tenant?->name ?? 'toko ini');
 
                 return '<div class="d-flex justify-content-end gap-1">'
-                    . '<button type="button" class="btn btn-sm btn-light-success" data-action-post="' . e(route('platform.subscriptions.approve', $s)) . '" data-table-reload="#table-subscriptions"'
-                    . ' data-title="Setujui pengajuan ' . $name . '?" data-text="Paket ' . e($s->plan?->name) . ' ' . (int) $s->period_months . ' bulan akan langsung aktif." data-confirm="Setujui" data-danger="0" data-icon="question">Setujui</button>'
-                    . '<button type="button" class="btn btn-sm btn-light-danger" data-action-post="' . e(route('platform.subscriptions.reject', $s)) . '" data-table-reload="#table-subscriptions" data-reason="1"'
-                    . ' data-title="Tolak pengajuan ' . $name . '?" data-placeholder="Alasan penolakan (dikirim ke toko)" data-confirm="Tolak">Tolak</button>'
-                    . '</div>';
+                    .'<button type="button" class="btn btn-sm btn-light-success" data-action-post="'.e(route('platform.subscriptions.approve', $s)).'" data-table-reload="#table-subscriptions"'
+                    .' data-title="Setujui pengajuan '.$name.'?" data-text="Paket '.e($s->plan?->name).' '.(int) $s->period_months.' bulan akan langsung aktif." data-confirm="Setujui" data-danger="0" data-icon="question">Setujui</button>'
+                    .'<button type="button" class="btn btn-sm btn-light-danger" data-action-post="'.e(route('platform.subscriptions.reject', $s)).'" data-table-reload="#table-subscriptions" data-reason="1"'
+                    .' data-title="Tolak pengajuan '.$name.'?" data-placeholder="Alasan penolakan (dikirim ke toko)" data-confirm="Tolak">Tolak</button>'
+                    .'</div>';
             })
             ->rawColumns(['requested', 'store', 'plan_name', 'amount_fmt', 'payment', 'status_badge', 'action'])
             ->toJson();
@@ -109,7 +110,7 @@ class SubscriptionController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => "Langganan {$tenant->name} aktif sampai " . $subscription->ends_at->translatedFormat('d M Y') . '.',
+            'message' => "Langganan {$tenant->name} aktif sampai ".$subscription->ends_at->translatedFormat('d M Y').'.',
         ]);
     }
 
@@ -122,7 +123,7 @@ class SubscriptionController extends Controller
         }
 
         $reason = trim((string) $request->input('reason'));
-        $notes = trim(($subscription->notes ? $subscription->notes . "\n" : '') . 'Ditolak: ' . $reason);
+        $notes = trim(($subscription->notes ? $subscription->notes."\n" : '').'Ditolak: '.$reason);
 
         $subscription->forceFill([
             'status' => SubscriptionStatus::Rejected,
@@ -131,7 +132,7 @@ class SubscriptionController extends Controller
             'approved_at' => now(),
         ])->save();
 
-        ActivityRecorder::log('langganan', 'Menolak pengajuan langganan ' . ($subscription->tenant?->name ?? ''), ['reason' => $reason], $subscription);
+        ActivityRecorder::log('langganan', 'Menolak pengajuan langganan '.($subscription->tenant?->name ?? ''), ['reason' => $reason], $subscription);
 
         return response()->json(['status' => 'success', 'message' => 'Pengajuan ditolak.']);
     }

@@ -10,6 +10,7 @@ use App\Models\DiningTable;
 use App\Models\Order;
 use App\Models\Product;
 use App\Support\ActivityRecorder;
+use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -67,7 +68,7 @@ class CatalogController extends ApiController
     {
         $data = $request->validate(['is_available' => ['required', 'boolean']]);
         $product->update($data);
-        ActivityRecorder::updated('produk', ($product->is_available ? 'Menandai tersedia: ' : 'Menandai habis: ') . $product->name, $data, $product);
+        ActivityRecorder::updated('produk', ($product->is_available ? 'Menandai tersedia: ' : 'Menandai habis: ').$product->name, $data, $product);
 
         return $this->ok(new ProductResource($product->load('category:id,name', 'addons')), $product->is_available ? 'Produk tersedia lagi.' : 'Produk ditandai habis.');
     }
@@ -100,7 +101,7 @@ class CatalogController extends ApiController
 
         $customers = Customer::query()
             ->when($term !== '', function ($q) use ($term) {
-                $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $term) . '%';
+                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $term).'%';
                 $q->where(fn ($w) => $w->whereRaw('LOWER(name) LIKE ?', [$like])->orWhere('phone', 'like', $like));
             })
             ->orderByDesc('last_order_at')->orderBy('name')
@@ -118,7 +119,7 @@ class CatalogController extends ApiController
         responses: [new OA\Response(response: 201, description: 'Pelanggan'), new OA\Response(response: 422, ref: '#/components/responses/ValidationError')])]
     public function storeCustomer(Request $request): JsonResponse
     {
-        $tenantId = app(\App\Support\Tenancy\TenantContext::class)->id();
+        $tenantId = app(TenantContext::class)->id();
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],

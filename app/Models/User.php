@@ -2,17 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
+use App\Enums\Role;
 use Cog\Contracts\Ban\Bannable as BannableContract;
 use Cog\Laravel\Ban\Traits\Bannable;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * Pengguna aplikasi. Superadmin tidak terikat tenant; peran lain selalu milik satu tenant.
@@ -26,7 +28,7 @@ use Illuminate\Support\Str;
  */
 class User extends Authenticatable implements BannableContract
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use Bannable, HasApiTokens, HasFactory, HasRoles, HasUuids, Notifiable;
 
     /**
@@ -99,12 +101,12 @@ class User extends Authenticatable implements BannableContract
             return $file;
         }
 
-        if (Storage::disk('public')->exists('user/avatar/' . $file)) {
-            return Storage::disk('public')->url('user/avatar/' . $file);
+        if (Storage::disk('public')->exists('user/avatar/'.$file)) {
+            return Storage::disk('public')->url('user/avatar/'.$file);
         }
 
-        if (is_file(public_path('assets/media/avatars/' . $file))) {
-            return asset('assets/media/avatars/' . $file);
+        if (is_file(public_path('assets/media/avatars/'.$file))) {
+            return asset('assets/media/avatars/'.$file);
         }
 
         return null;
@@ -144,7 +146,7 @@ class User extends Authenticatable implements BannableContract
     {
         $role = $this->roles->first()?->name;
 
-        return $role ? (\App\Enums\Role::tryFrom($role)?->label() ?? $role) : 'User';
+        return $role ? (Role::tryFrom($role)?->label() ?? $role) : 'User';
     }
 
     /** @return BelongsTo<Tenant, $this> */
@@ -155,12 +157,12 @@ class User extends Authenticatable implements BannableContract
 
     public function isSuperadmin(): bool
     {
-        return $this->hasRole(\App\Enums\Role::Superadmin->value);
+        return $this->hasRole(Role::Superadmin->value);
     }
 
     /** Pemilik toko (owner) dari tenant-nya. */
     public function isOwner(): bool
     {
-        return $this->hasRole(\App\Enums\Role::Owner->value);
+        return $this->hasRole(Role::Owner->value);
     }
 }

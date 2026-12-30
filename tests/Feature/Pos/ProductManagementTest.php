@@ -60,7 +60,7 @@ class ProductManagementTest extends MasterDataTestCase
         $this->assertSame($this->tenant->id, $product->tenant_id);
         $this->assertSame(22000, $product->price);
         $this->assertSame('KSA-001', $product->sku);
-        $this->assertStringStartsWith('products/' . $this->tenant->id . '/', $product->image);
+        $this->assertStringStartsWith('products/'.$this->tenant->id.'/', $product->image);
         Storage::disk('public')->assertExists($product->image);
         $this->assertSame(1, $product->addons()->count());
         $this->assertSame(5000, $product->addons()->first()->price);
@@ -73,11 +73,11 @@ class ProductManagementTest extends MasterDataTestCase
     public function test_update_syncs_addons_recipe_and_replaces_image(): void
     {
         Storage::fake('public');
-        Storage::disk('public')->put('products/' . $this->tenant->id . '/lama.jpg', 'x');
+        Storage::disk('public')->put('products/'.$this->tenant->id.'/lama.jpg', 'x');
         $sugar = $this->ingredient('Gula', 'gram', 15);
         $tea = $this->ingredient('Teh', 'gram', 100);
 
-        $product = Product::create($this->owned(['name' => 'Es teh', 'sku' => 'ET-1', 'price' => 5000, 'image' => 'products/' . $this->tenant->id . '/lama.jpg']));
+        $product = Product::create($this->owned(['name' => 'Es teh', 'sku' => 'ET-1', 'price' => 5000, 'image' => 'products/'.$this->tenant->id.'/lama.jpg']));
         $keep = $product->addons()->create(['name' => 'Less sugar', 'price' => 0]);
         $drop = $product->addons()->create(['name' => 'Jelly', 'price' => 3000]);
         $product->ingredients()->attach($sugar->id, ['quantity' => 10]);
@@ -103,7 +103,7 @@ class ProductManagementTest extends MasterDataTestCase
         $this->assertNull(ProductAddon::find($drop->id));
         $this->assertFalse((bool) ProductAddon::where('name', 'Lemon')->value('is_active'));
         $this->assertSame([$tea->id], $product->ingredients()->pluck('ingredients.id')->all());
-        Storage::disk('public')->assertMissing('products/' . $this->tenant->id . '/lama.jpg');
+        Storage::disk('public')->assertMissing('products/'.$this->tenant->id.'/lama.jpg');
         Storage::disk('public')->assertExists($product->image);
     }
 

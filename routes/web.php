@@ -1,29 +1,24 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-// Dashboard
 use App\Http\Controllers\Backend\Dashboard\DashboardAdminController;
-
+// Dashboard
+use App\Http\Controllers\Backend\Help\LogActivityController;
 // My profile
 use App\Http\Controllers\Backend\MyProfile\AccountController;
 use App\Http\Controllers\Backend\MyProfile\ActivityController;
 use App\Http\Controllers\Backend\MyProfile\LoginSessionController;
 use App\Http\Controllers\Backend\MyProfile\ProfileController;
 use App\Http\Controllers\Backend\MyProfile\SecurityController;
-
 // User management
+use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\UserManagement\RoleController;
-use App\Http\Controllers\Backend\UserManagement\UserController;
-
 // Public site
+use App\Http\Controllers\Backend\UserManagement\UserController;
 use App\Http\Controllers\Frontend\LandingController;
 use App\Http\Controllers\Frontend\SeoController;
-use App\Http\Controllers\Frontend\SignupController;
-
 // Help / system
-use App\Http\Controllers\Backend\Help\LogActivityController;
-use App\Http\Controllers\Backend\Settings\SettingController;
+use App\Http\Controllers\Frontend\SignupController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -126,8 +121,8 @@ Route::middleware(['auth', 'forbid-banned-user', 'throttle:web'])->group(functio
 
 // Modul POS & platform. Limiter dipasang per route di masing-masing file.
 Route::middleware(['auth', 'forbid-banned-user'])->group(function () {
-    require __DIR__ . '/admin/pos.php';
-    require __DIR__ . '/admin/platform.php';
+    require __DIR__.'/admin/pos.php';
+    require __DIR__.'/admin/platform.php';
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

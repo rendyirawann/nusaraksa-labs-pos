@@ -31,7 +31,7 @@ class StockService
             }
 
             foreach ($product->ingredients as $ingredient) {
-                $this->move($ingredient, StockMovementType::Sale, -1 * (float) $ingredient->pivot->quantity * $qty, null, $order->user_id, $order->id, 'Pesanan ' . $order->invoice_no);
+                $this->move($ingredient, StockMovementType::Sale, -1 * (float) $ingredient->pivot->quantity * $qty, null, $order->user_id, $order->id, 'Pesanan '.$order->invoice_no);
             }
         }
     }
@@ -62,7 +62,7 @@ class StockService
 
         foreach ($movements as $movement) {
             if ($movement->ingredient !== null) {
-                $this->move($movement->ingredient, StockMovementType::Return, abs((float) $movement->quantity), null, $order->user_id, $order->id, 'Batal ' . $order->invoice_no);
+                $this->move($movement->ingredient, StockMovementType::Return, abs((float) $movement->quantity), null, $order->user_id, $order->id, 'Batal '.$order->invoice_no);
             }
         }
     }
@@ -87,7 +87,7 @@ class StockService
 
         if ($delta < 0 && $type !== StockMovementType::Adjustment && $current + $delta < 0) {
             throw ValidationException::withMessages([
-                'quantity' => 'Stok tidak cukup. Sisa stok ' . rtrim(rtrim(number_format($current, 3, ',', '.'), '0'), ',') . ' ' . $ingredient->unit . '.',
+                'quantity' => 'Stok tidak cukup. Sisa stok '.rtrim(rtrim(number_format($current, 3, ',', '.'), '0'), ',').' '.$ingredient->unit.'.',
             ]);
         }
 

@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Backend\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Pos\DashboardService;
 use App\Support\ActivityDiff;
 use Carbon\CarbonPeriod;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role;
@@ -21,7 +24,7 @@ class DashboardAdminController extends Controller
      * Dashboard utama: Superadmin melihat ringkasan platform, staf toko melihat
      * penjualan toko, dan akun dapur langsung diarahkan ke layar dapur.
      */
-    public function index(\App\Services\Pos\DashboardService $dashboards): View|\Illuminate\Http\RedirectResponse
+    public function index(DashboardService $dashboards): View|RedirectResponse
     {
         $user = auth()->user();
 
@@ -34,7 +37,7 @@ class DashboardAdminController extends Controller
         }
 
         if (! $user->can('view_dashboard')) {
-            return $user->can('view_kitchen') && \Illuminate\Support\Facades\Route::has('pos.kitchen')
+            return $user->can('view_kitchen') && Route::has('pos.kitchen')
                 ? redirect()->route('pos.kitchen')
                 : $this->activity();
         }

@@ -47,7 +47,7 @@ class StaffController extends Controller
             ->filter(function (Builder $q) use ($request) {
                 $keyword = mb_strtolower(trim((string) $request->input('search.value')));
                 if ($keyword !== '') {
-                    $like = '%' . $keyword . '%';
+                    $like = '%'.$keyword.'%';
                     $q->where(fn (Builder $w) => $w->whereRaw('LOWER(users.name) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(users.email) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(users.username) LIKE ?', [$like]));
@@ -61,10 +61,10 @@ class StaffController extends Controller
                 $accent = ['owner' => 'amber', 'admin' => 'violet', 'kasir' => 'teal', 'kitchen' => 'rose'][$u->roles->first()?->name] ?? 'slate';
 
                 return '<div class="d-flex align-items-center gap-3">'
-                    . '<span class="pm-avatar pm-accent-' . $accent . '">' . e($u->initials) . '</span>'
-                    . '<div class="min-w-0"><div class="fw-semibold text-gray-900">' . e($u->name)
-                    . ($u->id === $me->id ? ' <span class="badge badge-light-primary ms-1">Anda</span>' : '') . '</div>'
-                    . '<div class="text-muted fs-7 text-truncate">' . e($u->email) . '</div></div></div>';
+                    .'<span class="pm-avatar pm-accent-'.$accent.'">'.e($u->initials).'</span>'
+                    .'<div class="min-w-0"><div class="fw-semibold text-gray-900">'.e($u->name)
+                    .($u->id === $me->id ? ' <span class="badge badge-light-primary ms-1">Anda</span>' : '').'</div>'
+                    .'<div class="text-muted fs-7 text-truncate">'.e($u->email).'</div></div></div>';
             })
             ->addColumn('role_label', function (User $u) {
                 $role = Role::tryFrom((string) $u->roles->first()?->name);
@@ -79,7 +79,7 @@ class StaffController extends Controller
             })
             ->editColumn('no_wa', fn (User $u) => e($u->no_wa ?: '-'))
             ->addColumn('status', fn (User $u) => view('backend.pos.partials.status-badge', ['active' => $u->is_active])->render())
-            ->addColumn('last_login_fmt', fn (User $u) => $u->last_login ? '<span title="' . e($u->last_login->translatedFormat('d M Y H.i')) . '">' . e($u->last_login->diffForHumans()) . '</span>' : '<span class="text-muted">Belum pernah</span>')
+            ->addColumn('last_login_fmt', fn (User $u) => $u->last_login ? '<span title="'.e($u->last_login->translatedFormat('d M Y H.i')).'">'.e($u->last_login->diffForHumans()).'</span>' : '<span class="text-muted">Belum pernah</span>')
             ->addColumn('action', function (User $u) use ($me) {
                 $isOwner = $u->isOwner();
 

@@ -41,7 +41,7 @@ class PromoController extends Controller
 
         return DataTables::eloquent(Promo::query()->select('promos.*'))
             ->filterColumn('name', function ($query, string $keyword) {
-                $like = '%' . mb_strtolower($keyword) . '%';
+                $like = '%'.mb_strtolower($keyword).'%';
                 $query->where(fn ($q) => $q->whereRaw('LOWER(name) LIKE ?', [$like])->orWhereRaw('LOWER(code) LIKE ?', [$like]));
             })
             ->addColumn('status', fn (Promo $p) => $this->status($p))
@@ -52,7 +52,7 @@ class PromoController extends Controller
                 'canManage' => $canManage,
                 'editUrl' => route('pos.promos.update', $p),
                 'deleteUrl' => route('pos.promos.destroy', $p),
-                'name' => 'promo ' . $p->name,
+                'name' => 'promo '.$p->name,
                 'row' => [
                     'name' => $p->name,
                     'code' => $p->code,

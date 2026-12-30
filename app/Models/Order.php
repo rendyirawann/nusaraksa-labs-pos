@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * Pesanan beserta ringkasan pembayarannya. Semua nominal dalam rupiah.
@@ -31,8 +32,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $total
  * @property int $paid_amount
  * @property int $change_amount
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon|null $paid_at
+ * @property Carbon $created_at
+ * @property Carbon|null $paid_at
  */
 class Order extends Model
 {
@@ -142,8 +143,8 @@ class Order extends Model
     public function scopeBetweenDates(Builder $query, string $from, string $to): Builder
     {
         return $query->whereBetween($query->qualifyColumn('created_at'), [
-            \Illuminate\Support\Carbon::parse($from)->startOfDay(),
-            \Illuminate\Support\Carbon::parse($to)->endOfDay(),
+            Carbon::parse($from)->startOfDay(),
+            Carbon::parse($to)->endOfDay(),
         ]);
     }
 }

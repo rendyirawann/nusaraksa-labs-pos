@@ -50,7 +50,7 @@ class PromoRequest extends FormRequest
             'max_discount' => ['nullable', 'integer', 'min:1', 'max:100000000'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after:starts_at'],
-            'usage_limit' => ['nullable', 'integer', 'min:' . max(1, (int) $promo?->used_count), 'max:1000000'],
+            'usage_limit' => ['nullable', 'integer', 'min:'.max(1, (int) $promo?->used_count), 'max:1000000'],
             'is_active' => ['sometimes', 'boolean'],
         ];
     }

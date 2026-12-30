@@ -66,7 +66,7 @@ final class PosBadge
     {
         $class = $color === 'secondary' ? 'badge badge-light' : "badge badge-light-{$color}";
 
-        return '<span class="' . $class . ' fw-semibold">' . e($label) . '</span>';
+        return '<span class="'.$class.' fw-semibold">'.e($label).'</span>';
     }
 
     /** Format rupiah: Rp22.000 */
@@ -74,6 +74,6 @@ final class PosBadge
     {
         $n = (int) round((float) $value);
 
-        return ($n < 0 ? '-Rp' : 'Rp') . number_format(abs($n), 0, ',', '.');
+        return ($n < 0 ? '-Rp' : 'Rp').number_format(abs($n), 0, ',', '.');
     }
 }

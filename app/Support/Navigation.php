@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Tenant;
 use App\Models\User;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Route;
@@ -102,7 +103,7 @@ final class Navigation
      * @param  array{label:string, icon:string, items: list<array<string, mixed>>}  $group
      * @return array{label:string, icon:string, items: list<array{label:string, route:string, icon:string, active:string}>}|null
      */
-    private static function filter(array $group, User $user, ?\App\Models\Tenant $tenant): ?array
+    private static function filter(array $group, User $user, ?Tenant $tenant): ?array
     {
         $group['items'] = array_values(array_filter($group['items'], function (array $item) use ($user, $tenant) {
             if (! Route::has($item['route'])) {

@@ -56,7 +56,7 @@ abstract class MasterDataTestCase extends TestCase
     protected function otherOwner(): User
     {
         $tenant = Tenant::create([
-            'code' => 'LAIN' . Str::upper(Str::random(4)),
+            'code' => 'LAIN'.Str::upper(Str::random(4)),
             'name' => 'Toko Lain',
             'plan_id' => Plan::where('code', 'business')->value('id'),
             'status' => TenantStatus::Active,
@@ -65,7 +65,7 @@ abstract class MasterDataTestCase extends TestCase
 
         $user = User::factory()->create([
             'tenant_id' => $tenant->id,
-            'username' => 'lain' . Str::lower(Str::random(6)),
+            'username' => 'lain'.Str::lower(Str::random(6)),
         ]);
         $user->assignRole('owner');
 

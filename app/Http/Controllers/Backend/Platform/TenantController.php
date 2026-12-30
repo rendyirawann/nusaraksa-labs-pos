@@ -89,15 +89,15 @@ class TenantController extends Controller
             ->filter(function (Builder $q) use ($request) {
                 $keyword = mb_strtolower(trim((string) $request->input('search.value')));
                 if ($keyword !== '') {
-                    $like = '%' . $keyword . '%';
+                    $like = '%'.$keyword.'%';
                     $q->where(fn (Builder $w) => $w->whereRaw('LOWER(tenants.name) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(tenants.code) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(tenants.city) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(tenants.email) LIKE ?', [$like]));
                 }
             })
-            ->addColumn('store', fn (Tenant $t) => '<a href="' . e(route('platform.tenants.show', $t)) . '" class="fw-semibold text-gray-900 text-hover-primary">' . e($t->name) . '</a>'
-                . '<div class="text-muted fs-7"><span class="pos-num">' . e($t->code) . '</span> &middot; ' . e($t->business_type?->label() ?? '-') . '</div>')
+            ->addColumn('store', fn (Tenant $t) => '<a href="'.e(route('platform.tenants.show', $t)).'" class="fw-semibold text-gray-900 text-hover-primary">'.e($t->name).'</a>'
+                .'<div class="text-muted fs-7"><span class="pos-num">'.e($t->code).'</span> &middot; '.e($t->business_type?->label() ?? '-').'</div>')
             ->editColumn('city', fn (Tenant $t) => e($t->city ?: '-'))
             ->addColumn('plan_name', fn (Tenant $t) => e($t->plan?->name ?? '-'))
             ->addColumn('status_badge', fn (Tenant $t) => PosBadge::tenant($t->status))
@@ -109,10 +109,10 @@ class TenantController extends Controller
                 $days = $t->daysLeft();
                 $class = $ends->isPast() ? 'text-danger' : ($days <= 7 ? 'text-warning' : 'text-muted');
 
-                return '<div>' . e($ends->translatedFormat('d M Y')) . '</div><div class="fs-7 ' . $class . '">' . ($ends->isPast() ? 'Sudah lewat' : e($days . ' hari lagi')) . '</div>';
+                return '<div>'.e($ends->translatedFormat('d M Y')).'</div><div class="fs-7 '.$class.'">'.($ends->isPast() ? 'Sudah lewat' : e($days.' hari lagi')).'</div>';
             })
             ->addColumn('orders_today_fmt', fn (Tenant $t) => number_format((int) $t->orders_today, 0, ',', '.'))
-            ->addColumn('action', fn (Tenant $t) => '<a href="' . e(route('platform.tenants.show', $t)) . '" class="btn btn-sm btn-light btn-active-light-primary">Kelola</a>')
+            ->addColumn('action', fn (Tenant $t) => '<a href="'.e(route('platform.tenants.show', $t)).'" class="btn btn-sm btn-light btn-active-light-primary">Kelola</a>')
             ->rawColumns(['store', 'status_badge', 'ends', 'action'])
             ->toJson();
     }
@@ -135,7 +135,7 @@ class TenantController extends Controller
 
         return response()->json([
             'status' => 'success',
-            'message' => "Toko {$tenant->name} terdaftar dengan kode {$tenant->code}. Masa coba " . TenantService::TRIAL_DAYS . ' hari.',
+            'message' => "Toko {$tenant->name} terdaftar dengan kode {$tenant->code}. Masa coba ".TenantService::TRIAL_DAYS.' hari.',
             'redirect' => route('platform.tenants.show', $tenant),
         ]);
     }
@@ -208,7 +208,7 @@ class TenantController extends Controller
             return response()->json([
                 'status' => 'error',
                 'message' => 'Kode toko tidak cocok.',
-                'errors' => ['confirm_code' => ['Ketik kode toko persis: ' . $tenant->code]],
+                'errors' => ['confirm_code' => ['Ketik kode toko persis: '.$tenant->code]],
             ], 422);
         }
 
@@ -272,7 +272,7 @@ class TenantController extends Controller
 
         $subscription = $this->tenants->activate($tenant, $plan, $months, $subscription, $request->user());
 
-        return $this->done($request, "Langganan {$tenant->name} aktif sampai " . $subscription->ends_at->translatedFormat('d M Y') . '.');
+        return $this->done($request, "Langganan {$tenant->name} aktif sampai ".$subscription->ends_at->translatedFormat('d M Y').'.');
     }
 
     /** Bekukan atau aktifkan kembali toko. */
@@ -291,7 +291,7 @@ class TenantController extends Controller
                 default => TenantStatus::Expired,
             };
             $tenant->forceFill(['status' => $status])->save();
-            $message = "Toko {$tenant->name} diaktifkan kembali dengan status " . mb_strtolower($status->label()) . '.';
+            $message = "Toko {$tenant->name} diaktifkan kembali dengan status ".mb_strtolower($status->label()).'.';
         }
 
         ActivityRecorder::updated('tenant', "Mengubah status toko {$tenant->name}", ['status' => $before?->value], ['status' => $tenant->status->value], $tenant);

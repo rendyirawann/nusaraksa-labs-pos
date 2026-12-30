@@ -50,8 +50,8 @@ class IngredientController extends Controller
             ->withCount('products');
 
         return DataTables::eloquent($query)
-            ->filterColumn('name', fn ($q, string $keyword) => $q->whereRaw('LOWER(ingredients.name) LIKE ?', ['%' . mb_strtolower($keyword) . '%']))
-            ->orderColumn('stock_value', fn ($q, $dir) => $q->orderByRaw('(ingredients.stock * ingredients.cost_per_unit) ' . ($dir === 'desc' ? 'desc' : 'asc')))
+            ->filterColumn('name', fn ($q, string $keyword) => $q->whereRaw('LOWER(ingredients.name) LIKE ?', ['%'.mb_strtolower($keyword).'%']))
+            ->orderColumn('stock_value', fn ($q, $dir) => $q->orderByRaw('(ingredients.stock * ingredients.cost_per_unit) '.($dir === 'desc' ? 'desc' : 'asc')))
             ->addColumn('is_low', fn (Ingredient $i) => $i->isLow())
             ->editColumn('stock_value', fn (Ingredient $i) => (int) round(max(0, (float) $i->stock) * (float) $i->cost_per_unit))
             ->addColumn('action', fn (Ingredient $i) => view('backend.pos.partials.row-actions', [

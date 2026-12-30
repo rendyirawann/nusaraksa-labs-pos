@@ -77,7 +77,7 @@ class DemoDataSeeder extends Seeder
         Auth::forgetUser();
         $this->context->forget();
 
-        $this->command?->info('Data demo Kedai Senja dibuat: ' . Order::withoutGlobalScopes()->where('tenant_id', $tenant->id)->count() . ' pesanan.');
+        $this->command?->info('Data demo Kedai Senja dibuat: '.Order::withoutGlobalScopes()->where('tenant_id', $tenant->id)->count().' pesanan.');
     }
 
     /** @return array<string, Ingredient> */
@@ -163,7 +163,7 @@ class DemoDataSeeder extends Seeder
             foreach ($items as $i => [$name, $price, $recipe, $coffeeAddons]) {
                 $product = Product::create([
                     'category_id' => $category->id,
-                    'sku' => Str::upper(Str::substr(Str::slug($categoryName, ''), 0, 3)) . '-' . str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT),
+                    'sku' => Str::upper(Str::substr(Str::slug($categoryName, ''), 0, 3)).'-'.str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT),
                     'name' => $name,
                     'price' => $price,
                     'cost_price' => 0,
@@ -211,7 +211,7 @@ class DemoDataSeeder extends Seeder
     {
         foreach (range(1, 8) as $n) {
             DiningTable::create([
-                'code' => 'M' . str_pad((string) $n, 2, '0', STR_PAD_LEFT),
+                'code' => 'M'.str_pad((string) $n, 2, '0', STR_PAD_LEFT),
                 'area' => $n <= 5 ? 'Dalam' : 'Teras',
                 'capacity' => $n <= 5 ? 4 : 2,
                 'is_active' => true,
@@ -226,7 +226,7 @@ class DemoDataSeeder extends Seeder
 
         return array_map(fn (string $name, int $i) => Customer::create([
             'name' => $name,
-            'phone' => '08571000' . str_pad((string) ($i + 1), 4, '0', STR_PAD_LEFT),
+            'phone' => '08571000'.str_pad((string) ($i + 1), 4, '0', STR_PAD_LEFT),
             'total_orders' => 0,
             'total_spent' => 0,
         ]), $names, array_keys($names));

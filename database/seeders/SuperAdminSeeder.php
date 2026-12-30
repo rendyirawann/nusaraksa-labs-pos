@@ -37,6 +37,6 @@ class SuperAdminSeeder extends Seeder
         $user->forceFill(['email_verified_at' => $user->email_verified_at ?? now()])->save();
         $user->syncRoles([Role::Superadmin->value]);
 
-        $this->command?->info('Superadmin: ' . self::EMAIL . ' (kata sandi bawaan dari seeder, segera ganti di production)');
+        $this->command?->info('Superadmin: '.self::EMAIL.' (kata sandi bawaan dari seeder, segera ganti di production)');
     }
 }

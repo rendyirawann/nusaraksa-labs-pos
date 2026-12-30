@@ -27,7 +27,7 @@ class SecurityHeaders
         $response->headers->set(
             'Permissions-Policy',
             'accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), '
-            . 'geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()'
+            .'geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()'
         );
 
         // Hide server fingerprints where PHP lets us.
@@ -93,10 +93,10 @@ class SecurityHeaders
             return [];
         }
 
-        $port = isset($parts['port']) ? ':' . $parts['port'] : '';
-        $host = str_contains($parts['host'], ':') ? '[' . $parts['host'] . ']' : $parts['host'];
+        $port = isset($parts['port']) ? ':'.$parts['port'] : '';
+        $host = str_contains($parts['host'], ':') ? '['.$parts['host'].']' : $parts['host'];
 
-        return [$url, 'ws://' . $host . $port];
+        return [$url, 'ws://'.$host.$port];
     }
 
     private function isHtml(Response $response): bool
@@ -108,19 +108,19 @@ class SecurityHeaders
     {
         $extra = array_filter(array_map('trim', (array) config('security.csp.extra_hosts', [])));
         $extra = array_merge($extra, $this->viteDevHosts());
-        $hosts = $extra === [] ? '' : ' ' . implode(' ', $extra);
+        $hosts = $extra === [] ? '' : ' '.implode(' ', $extra);
 
         $directives = [
             "default-src 'self'",
             // Metronic ships inline bootstrapping code and some plugins eval templates.
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://challenges.cloudflare.com" . $hosts,
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com" . $hosts,
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://challenges.cloudflare.com".$hosts,
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com".$hosts,
             "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
             // Avatars, generated branding, data: sprites and blob: canvas exports.
             "img-src 'self' data: blob: https:",
             "media-src 'self' data: blob:",
             // Same-origin XHR plus the Reverb websocket.
-            "connect-src 'self' ws: wss: https:" . $hosts,
+            "connect-src 'self' ws: wss: https:".$hosts,
             "worker-src 'self' blob:",
             "frame-src 'self' https://challenges.cloudflare.com",
             "frame-ancestors 'self'",

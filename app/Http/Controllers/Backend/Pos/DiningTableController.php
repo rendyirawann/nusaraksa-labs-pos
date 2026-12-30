@@ -43,7 +43,7 @@ class DiningTableController extends Controller
                 'canManage' => auth()->user()->can('table.manage'),
                 'editUrl' => route('pos.tables.update', $t),
                 'deleteUrl' => route('pos.tables.destroy', $t),
-                'name' => 'meja ' . $t->code,
+                'name' => 'meja '.$t->code,
                 'row' => $t->only(['code', 'area', 'capacity', 'is_active']),
             ])->render())
             ->rawColumns(['is_active', 'action'])

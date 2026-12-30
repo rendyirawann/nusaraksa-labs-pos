@@ -147,7 +147,7 @@ class ReportService
         $hours = [];
 
         for ($h = 0; $h < 24; $h++) {
-            $hours[$h] = (int) ($rows[$h] ?? $rows[(string) $h] ?? $rows[$h . '.0'] ?? 0);
+            $hours[$h] = (int) ($rows[$h] ?? $rows[(string) $h] ?? $rows[$h.'.0'] ?? 0);
         }
 
         return $hours;

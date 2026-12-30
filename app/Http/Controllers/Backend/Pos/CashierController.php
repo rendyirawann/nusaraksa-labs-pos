@@ -84,7 +84,7 @@ class CashierController extends Controller
 
         $customers = Customer::query()
             ->when($term !== '', function ($q) use ($term) {
-                $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $term) . '%';
+                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $term).'%';
                 $q->where(fn ($w) => $w->whereRaw('LOWER(name) LIKE ?', [$like])->orWhere('phone', 'like', $like));
             })
             ->orderByDesc('last_order_at')->orderBy('name')
@@ -94,7 +94,7 @@ class CashierController extends Controller
         return response()->json([
             'results' => $customers->map(fn (Customer $c) => [
                 'id' => $c->id,
-                'text' => $c->name . ($c->phone ? " · {$c->phone}" : ''),
+                'text' => $c->name.($c->phone ? " · {$c->phone}" : ''),
                 'name' => $c->name,
             ]),
             'pagination' => ['more' => false],

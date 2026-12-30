@@ -118,7 +118,7 @@ class ProductController extends Controller
             ]);
         }
 
-        $image = $request->file('image')?->store('products/' . $this->context->id(), 'public');
+        $image = $request->file('image')?->store('products/'.$this->context->id(), 'public');
 
         try {
             $product = DB::transaction(function () use ($request, $image) {
@@ -150,7 +150,7 @@ class ProductController extends Controller
     {
         $old = $product->only(['name', 'sku', 'price', 'cost_price', 'category_id', 'is_available', 'track_stock', 'stock', 'image']);
         $oldImage = $product->image;
-        $newImage = $request->file('image')?->store('products/' . $this->context->id(), 'public');
+        $newImage = $request->file('image')?->store('products/'.$this->context->id(), 'public');
 
         try {
             DB::transaction(function () use ($request, $product, $newImage) {
@@ -203,7 +203,7 @@ class ProductController extends Controller
 
         $old = $product->is_available;
         $product->update(['is_available' => ! $old]);
-        ActivityRecorder::updated('produk', ($product->is_available ? 'Menampilkan' : 'Menyembunyikan') . " produk {$product->name}", ['is_available' => $old], ['is_available' => $product->is_available], $product);
+        ActivityRecorder::updated('produk', ($product->is_available ? 'Menampilkan' : 'Menyembunyikan')." produk {$product->name}", ['is_available' => $old], ['is_available' => $product->is_available], $product);
 
         return response()->json([
             'status' => 'success',
@@ -296,9 +296,9 @@ class ProductController extends Controller
             : substr(preg_replace('/[^A-Za-z0-9]/', '', $words[0] ?? ''), 0, 3);
         $prefix = strtoupper($letters ?: 'PRD');
 
-        $number = Product::withTrashed()->where('sku', 'like', $prefix . '-%')->count() + 1;
+        $number = Product::withTrashed()->where('sku', 'like', $prefix.'-%')->count() + 1;
         do {
-            $sku = $prefix . '-' . str_pad((string) $number++, 3, '0', STR_PAD_LEFT);
+            $sku = $prefix.'-'.str_pad((string) $number++, 3, '0', STR_PAD_LEFT);
         } while (Product::withTrashed()->where('sku', $sku)->exists());
 
         return $sku;

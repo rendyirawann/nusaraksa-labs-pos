@@ -81,6 +81,6 @@ class RoleAccountSeeder extends Seeder
             $user->syncRoles([Role::from($role)->value]);
         }
 
-        $this->command?->info('Akun toko contoh (' . $tenant->name . '): ' . implode(', ', array_column(self::ACCOUNTS, 'email')));
+        $this->command?->info('Akun toko contoh ('.$tenant->name.'): '.implode(', ', array_column(self::ACCOUNTS, 'email')));
     }
 }

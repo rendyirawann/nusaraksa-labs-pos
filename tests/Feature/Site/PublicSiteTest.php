@@ -49,8 +49,8 @@ class PublicSiteTest extends TestCase
     {
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee('<loc>' . route('home') . '</loc>', false)
-            ->assertSee('<loc>' . route('signup') . '</loc>', false);
+            ->assertSee('<loc>'.route('home').'</loc>', false)
+            ->assertSee('<loc>'.route('signup').'</loc>', false);
     }
 
     public function test_signup_creates_trial_tenant_and_logs_owner_in(): void

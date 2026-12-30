@@ -189,7 +189,7 @@ class OrderService
                 Customer::whereKey($order->customer_id)->where('total_orders', '>', 0)->update([
                     'total_orders' => DB::raw('total_orders - 1'),
                     // CASE, bukan GREATEST(), agar jalan di pgsql, mysql, dan sqlite (test).
-                    'total_spent' => DB::raw('CASE WHEN total_spent > ' . (int) $order->total . ' THEN total_spent - ' . (int) $order->total . ' ELSE 0 END'),
+                    'total_spent' => DB::raw('CASE WHEN total_spent > '.(int) $order->total.' THEN total_spent - '.(int) $order->total.' ELSE 0 END'),
                 ]);
             }
 
@@ -423,7 +423,7 @@ class OrderService
         }
 
         if ($subtotal < $promo->min_subtotal) {
-            throw ValidationException::withMessages(['promo_code' => 'Promo berlaku untuk belanja minimal Rp' . number_format($promo->min_subtotal, 0, ',', '.') . '.']);
+            throw ValidationException::withMessages(['promo_code' => 'Promo berlaku untuk belanja minimal Rp'.number_format($promo->min_subtotal, 0, ',', '.').'.']);
         }
 
         return $promo;
@@ -465,7 +465,7 @@ class OrderService
             $paid = $paidAmount ?? $order->total;
 
             if ($paid < $order->total) {
-                throw ValidationException::withMessages(['paid_amount' => 'Uang yang diterima kurang dari total Rp' . number_format($order->total, 0, ',', '.') . '.']);
+                throw ValidationException::withMessages(['paid_amount' => 'Uang yang diterima kurang dari total Rp'.number_format($order->total, 0, ',', '.').'.']);
             }
         } else {
             $paid = $order->total;
@@ -486,7 +486,7 @@ class OrderService
         if ($order->customer_id) {
             Customer::whereKey($order->customer_id)->update([
                 'total_orders' => DB::raw('total_orders + 1'),
-                'total_spent' => DB::raw('total_spent + ' . (int) $order->total),
+                'total_spent' => DB::raw('total_spent + '.(int) $order->total),
                 'last_order_at' => now(),
             ]);
         }

@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Spatie\Permission\Models\Permission;
 
 /** @mixin User */
 class UserResource extends JsonResource
@@ -21,11 +22,11 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'username' => $this->username,
             'no_wa' => $this->no_wa,
-            'avatar_url' => $this->avatar ? asset('storage/' . ltrim((string) $this->avatar, '/')) : null,
+            'avatar_url' => $this->avatar ? asset('storage/'.ltrim((string) $this->avatar, '/')) : null,
             'role' => $role,
             'role_label' => $role ? (Role::tryFrom($role)?->label() ?? $role) : null,
             'permissions' => $this->isSuperadmin()
-                ? \Spatie\Permission\Models\Permission::pluck('name')->all()
+                ? Permission::pluck('name')->all()
                 : $this->getAllPermissions()->pluck('name')->values()->all(),
         ];
     }

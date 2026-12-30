@@ -26,11 +26,11 @@ class SeoController extends Controller
                 'Disallow: /api',
                 'Disallow: /daftar/berhasil',
                 '',
-                'Sitemap: ' . route('sitemap'),
+                'Sitemap: '.route('sitemap'),
             ]
             : ['User-agent: *', 'Disallow: /'];
 
-        return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
     public function sitemap(): Response
@@ -42,14 +42,14 @@ class SeoController extends Controller
             ];
             $lastmod = now()->toDateString();
 
-            $body = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-                . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+            $body = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
+                .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
             foreach ($urls as $url) {
-                $body .= '  <url><loc>' . e($url['loc']) . '</loc><lastmod>' . $lastmod . '</lastmod>'
-                    . '<changefreq>' . $url['changefreq'] . '</changefreq><priority>' . $url['priority'] . "</priority></url>\n";
+                $body .= '  <url><loc>'.e($url['loc']).'</loc><lastmod>'.$lastmod.'</lastmod>'
+                    .'<changefreq>'.$url['changefreq'].'</changefreq><priority>'.$url['priority']."</priority></url>\n";
             }
 
-            return $body . '</urlset>' . "\n";
+            return $body.'</urlset>'."\n";
         });
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);

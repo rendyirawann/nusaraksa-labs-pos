@@ -39,9 +39,9 @@ class CustomerController extends Controller
 
         return DataTables::eloquent(Customer::query()->select('customers.*'))
             ->filterColumn('name', function ($query, string $keyword) {
-                $like = '%' . mb_strtolower($keyword) . '%';
+                $like = '%'.mb_strtolower($keyword).'%';
                 $query->where(fn ($q) => $q->whereRaw('LOWER(name) LIKE ?', [$like])
-                    ->orWhere('phone', 'like', '%' . preg_replace('/[\s().-]/', '', $keyword) . '%')
+                    ->orWhere('phone', 'like', '%'.preg_replace('/[\s().-]/', '', $keyword).'%')
                     ->orWhereRaw('LOWER(email) LIKE ?', [$like]));
             })
             ->addColumn('last_order_human', fn (Customer $c) => $c->last_order_at?->diffForHumans())

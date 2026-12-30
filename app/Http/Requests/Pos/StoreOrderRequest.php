@@ -4,6 +4,7 @@ namespace App\Http\Requests\Pos;
 
 use App\Enums\OrderType;
 use App\Enums\PaymentMethod;
+use App\Support\Tenancy\TenantContext;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -60,6 +61,6 @@ class StoreOrderRequest extends FormRequest
 
     private function tenantId(): ?int
     {
-        return app(\App\Support\Tenancy\TenantContext::class)->id();
+        return app(TenantContext::class)->id();
     }
 }

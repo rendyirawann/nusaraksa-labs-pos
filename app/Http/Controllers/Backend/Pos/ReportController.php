@@ -133,7 +133,7 @@ class ReportController extends Controller
 
         ActivityRecorder::updated('target', "Mengatur target omzet {$date}", ['target_amount' => $old], ['target_amount' => $amount], $target);
 
-        return $this->done($request, 'Target omzet ' . Carbon::parse($date)->translatedFormat('d M Y') . ' disimpan.');
+        return $this->done($request, 'Target omzet '.Carbon::parse($date)->translatedFormat('d M Y').' disimpan.');
     }
 
     /** @return array{0:string, 1:string} tanggal Y-m-d */
@@ -192,7 +192,7 @@ class ReportController extends Controller
     /** Cegah formula injection saat CSV dibuka di Excel. */
     private function cell(string $value): string
     {
-        return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+        return preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
     }
 
     /** CSV UTF-8 dengan BOM, pemisah titik koma (ramah Excel Indonesia). */

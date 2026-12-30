@@ -4,6 +4,7 @@ namespace App\Support\Tenancy;
 
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 /**
  * Menyimpan tenant (toko) yang sedang aktif untuk satu request.
@@ -73,7 +74,7 @@ class TenantContext
     /**
      * Tenant aktif yang wajib ada.
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\HttpException
+     * @throws HttpException
      */
     public function require(): Tenant
     {

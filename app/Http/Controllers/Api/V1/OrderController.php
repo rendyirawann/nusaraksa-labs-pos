@@ -52,7 +52,7 @@ class OrderController extends ApiController
             })
             ->when($request->filled('date'), fn ($q) => $q->whereDate('created_at', $request->input('date')))
             ->when($term !== '', function ($q) use ($term) {
-                $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $term) . '%';
+                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $term).'%';
                 $q->where(fn ($w) => $w->whereRaw('LOWER(invoice_no) LIKE ?', [$like])->orWhereRaw('LOWER(customer_name) LIKE ?', [$like]));
             })
             ->latest('id')

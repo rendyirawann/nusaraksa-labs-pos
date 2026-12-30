@@ -17,7 +17,9 @@ use Database\Seeders\PlanSeeder;
 use Database\Seeders\RoleAccountSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SuperAdminSeeder;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -34,7 +36,7 @@ abstract class ModuleTestCase extends TestCase
     {
         parent::setUp();
 
-        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        $this->withoutMiddleware(ThrottleRequests::class);
 
         $this->seed([RolePermissionSeeder::class, PlanSeeder::class, RoleAccountSeeder::class, SuperAdminSeeder::class]);
         $this->tenant = Tenant::where('code', RoleAccountSeeder::TENANT_CODE)->firstOrFail();
@@ -44,7 +46,7 @@ abstract class ModuleTestCase extends TestCase
      * Ganti user login. Sesi dikosongkan dulu karena AuthenticateSession
      * menyimpan hash kata sandi user sebelumnya di sesi.
      */
-    public function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $guard = null)
+    public function actingAs(Authenticatable $user, $guard = null)
     {
         if ($this->app->bound('session')) {
             $this->flushSession();
@@ -68,7 +70,7 @@ abstract class ModuleTestCase extends TestCase
     {
         return app(TenantService::class)->register(
             ['name' => 'Warung Lain', 'business_type' => 'cafe', 'plan_id' => Plan::where('code', 'business')->value('id')],
-            ['name' => 'Pemilik Lain', 'email' => 'lain' . Str::random(4) . '@example.com', 'password' => 'rahasia123'],
+            ['name' => 'Pemilik Lain', 'email' => 'lain'.Str::random(4).'@example.com', 'password' => 'rahasia123'],
         );
     }
 
@@ -88,7 +90,7 @@ abstract class ModuleTestCase extends TestCase
         $order = Order::withoutGlobalScopes()->forceCreate(array_merge([
             'tenant_id' => $tenant->id,
             'user_id' => $cashier->id,
-            'invoice_no' => 'INV-T-' . str_pad((string) $seq, 5, '0', STR_PAD_LEFT) . Str::random(3),
+            'invoice_no' => 'INV-T-'.str_pad((string) $seq, 5, '0', STR_PAD_LEFT).Str::random(3),
             'queue_number' => $seq,
             'customer_name' => 'Budi',
             'order_type' => OrderType::DineIn,

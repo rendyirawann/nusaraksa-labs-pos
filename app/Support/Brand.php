@@ -106,7 +106,7 @@ class Brand
                 return $value;
             }
 
-            $path = str_contains($value, '/') ? ltrim($value, '/') : 'assets/media/logos/' . $value;
+            $path = str_contains($value, '/') ? ltrim($value, '/') : 'assets/media/logos/'.$value;
 
             if (is_file(public_path($path))) {
                 return asset($path);
@@ -125,7 +125,7 @@ class Brand
         $path = ltrim($path, '/');
         $file = public_path($path);
 
-        return asset($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+        return asset($path).(is_file($file) ? '?v='.filemtime($file) : '');
     }
 
     private static function clean(?string $value): ?string

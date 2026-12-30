@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -13,7 +14,7 @@ Schedule::command('subscriptions:expire')->dailyAt('00:10')->withoutOverlapping(
 
 // Seed hanya bila database masih kosong (dipakai start-dev.bat agar data tidak dobel).
 Artisan::command('db:seed-if-empty', function () {
-    if (\App\Models\User::query()->exists()) {
+    if (User::query()->exists()) {
         $this->info('Database sudah berisi pengguna, seed dilewati.');
 
         return 0;

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -21,8 +22,8 @@ use Illuminate\Support\Facades\Storage;
  * @property string $name
  * @property TenantStatus $status
  * @property BusinessType $business_type
- * @property \Illuminate\Support\Carbon|null $trial_ends_at
- * @property \Illuminate\Support\Carbon|null $subscription_ends_at
+ * @property Carbon|null $trial_ends_at
+ * @property Carbon|null $subscription_ends_at
  * @property float $tax_percent
  * @property float $service_percent
  * @property bool $use_tables
@@ -70,7 +71,7 @@ class Tenant extends Model
     }
 
     /** Tanggal akhir akses: akhir langganan aktif, atau akhir masa coba. */
-    public function accessEndsAt(): ?\Illuminate\Support\Carbon
+    public function accessEndsAt(): ?Carbon
     {
         return $this->status === TenantStatus::Trial ? $this->trial_ends_at : $this->subscription_ends_at;
     }

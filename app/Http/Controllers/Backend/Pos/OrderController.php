@@ -60,7 +60,7 @@ class OrderController extends Controller
                     return;
                 }
 
-                $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $keyword) . '%';
+                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $keyword).'%';
                 $q->where(function (Builder $w) use ($like, $keyword) {
                     $w->whereRaw('LOWER(orders.invoice_no) LIKE ?', [$like])
                         ->orWhereRaw('LOWER(orders.customer_name) LIKE ?', [$like])
@@ -71,14 +71,14 @@ class OrderController extends Controller
                     }
                 });
             })
-            ->addColumn('invoice', fn (Order $o) => '<a href="' . e(route('pos.orders.show', $o)) . '" class="fw-semibold text-gray-900 text-hover-primary">' . e($o->invoice_no) . '</a>')
-            ->addColumn('queue', fn (Order $o) => '<span class="badge badge-light-primary pos-num">#' . $o->queue_number . '</span>')
-            ->addColumn('time', fn (Order $o) => '<div class="text-gray-800">' . e($o->created_at->translatedFormat('d M Y')) . '</div><div class="text-muted fs-7">' . e($o->created_at->format('H.i')) . '</div>')
+            ->addColumn('invoice', fn (Order $o) => '<a href="'.e(route('pos.orders.show', $o)).'" class="fw-semibold text-gray-900 text-hover-primary">'.e($o->invoice_no).'</a>')
+            ->addColumn('queue', fn (Order $o) => '<span class="badge badge-light-primary pos-num">#'.$o->queue_number.'</span>')
+            ->addColumn('time', fn (Order $o) => '<div class="text-gray-800">'.e($o->created_at->translatedFormat('d M Y')).'</div><div class="text-muted fs-7">'.e($o->created_at->format('H.i')).'</div>')
             ->addColumn('customer', function (Order $o) {
                 $name = $o->customer_name ?: $o->customer?->name;
-                $html = '<div class="text-gray-800">' . e($name ?: 'Tamu') . '</div>';
+                $html = '<div class="text-gray-800">'.e($name ?: 'Tamu').'</div>';
                 if ($o->diningTable) {
-                    $html .= '<div class="text-muted fs-7">Meja ' . e($o->diningTable->code) . '</div>';
+                    $html .= '<div class="text-muted fs-7">Meja '.e($o->diningTable->code).'</div>';
                 }
 
                 return $html;
@@ -86,10 +86,10 @@ class OrderController extends Controller
             ->addColumn('type', fn (Order $o) => e($o->order_type?->label() ?? '-'))
             ->addColumn('status_badge', fn (Order $o) => PosBadge::order($o->status))
             ->addColumn('payment', fn (Order $o) => PosBadge::payment($o->payment_status)
-                . ($o->payment_method ? '<div class="text-muted fs-7 mt-1">' . e($o->payment_method->label()) . '</div>' : ''))
-            ->addColumn('total_fmt', fn (Order $o) => '<span class="fw-semibold pos-money">' . PosBadge::rupiah($o->total) . '</span>')
+                .($o->payment_method ? '<div class="text-muted fs-7 mt-1">'.e($o->payment_method->label()).'</div>' : ''))
+            ->addColumn('total_fmt', fn (Order $o) => '<span class="fw-semibold pos-money">'.PosBadge::rupiah($o->total).'</span>')
             ->addColumn('cashier_name', fn (Order $o) => e($o->cashier?->name ?? '-'))
-            ->addColumn('action', fn (Order $o) => '<a href="' . e(route('pos.orders.show', $o)) . '" class="btn btn-icon btn-sm btn-light btn-active-light-primary" title="Lihat detail" aria-label="Lihat detail ' . e($o->invoice_no) . '"><i class="ki-outline ki-eye fs-5"></i></a>')
+            ->addColumn('action', fn (Order $o) => '<a href="'.e(route('pos.orders.show', $o)).'" class="btn btn-icon btn-sm btn-light btn-active-light-primary" title="Lihat detail" aria-label="Lihat detail '.e($o->invoice_no).'"><i class="ki-outline ki-eye fs-5"></i></a>')
             ->with('summary', $summary)
             ->rawColumns(['invoice', 'queue', 'time', 'customer', 'status_badge', 'payment', 'total_fmt', 'action'])
             ->toJson();

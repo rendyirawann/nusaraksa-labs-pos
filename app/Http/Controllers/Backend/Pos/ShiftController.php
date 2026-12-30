@@ -88,14 +88,14 @@ class ShiftController extends Controller
             ->filter(function (Builder $q) use ($request) {
                 $keyword = mb_strtolower(trim((string) $request->input('search.value')));
                 if ($keyword !== '') {
-                    $q->whereHas('user', fn (Builder $u) => $u->whereRaw('LOWER(name) LIKE ?', ['%' . $keyword . '%']));
+                    $q->whereHas('user', fn (Builder $u) => $u->whereRaw('LOWER(name) LIKE ?', ['%'.$keyword.'%']));
                 }
             })
-            ->addColumn('opened', fn (Shift $s) => '<a href="' . e(route('pos.shifts.show', $s)) . '" class="fw-semibold text-gray-900 text-hover-primary">' . e($s->opened_at->translatedFormat('d M Y')) . '</a><div class="text-muted fs-7">' . e($s->opened_at->format('H.i')) . ' – ' . e($s->closed_at?->format('H.i') ?? 'sekarang') . '</div>')
+            ->addColumn('opened', fn (Shift $s) => '<a href="'.e(route('pos.shifts.show', $s)).'" class="fw-semibold text-gray-900 text-hover-primary">'.e($s->opened_at->translatedFormat('d M Y')).'</a><div class="text-muted fs-7">'.e($s->opened_at->format('H.i')).' – '.e($s->closed_at?->format('H.i') ?? 'sekarang').'</div>')
             ->addColumn('cashier', fn (Shift $s) => e($s->user?->name ?? '-'))
             ->addColumn('status_badge', fn (Shift $s) => PosBadge::shift($s->status))
             ->addColumn('opening', fn (Shift $s) => PosBadge::rupiah($s->opening_cash))
-            ->addColumn('sales', fn (Shift $s) => '<span class="fw-semibold">' . PosBadge::rupiah($summaryOf($s)['total_sales']) . '</span>')
+            ->addColumn('sales', fn (Shift $s) => '<span class="fw-semibold">'.PosBadge::rupiah($summaryOf($s)['total_sales']).'</span>')
             ->addColumn('orders', fn (Shift $s) => (int) $summaryOf($s)['total_orders'])
             ->addColumn('expected', fn (Shift $s) => PosBadge::rupiah($summaryOf($s)['expected_cash']))
             ->addColumn('actual', fn (Shift $s) => $s->actual_cash !== null ? PosBadge::rupiah($s->actual_cash) : '<span class="text-muted">–</span>')
@@ -105,9 +105,9 @@ class ShiftController extends Controller
                 }
                 $class = $s->cash_difference === 0 ? 'text-success' : ($s->cash_difference > 0 ? 'text-primary' : 'text-danger');
 
-                return '<span class="fw-semibold ' . $class . '">' . ($s->cash_difference > 0 ? '+' : '') . PosBadge::rupiah($s->cash_difference) . '</span>';
+                return '<span class="fw-semibold '.$class.'">'.($s->cash_difference > 0 ? '+' : '').PosBadge::rupiah($s->cash_difference).'</span>';
             })
-            ->addColumn('action', fn (Shift $s) => '<a href="' . e(route('pos.shifts.show', $s)) . '" class="btn btn-icon btn-sm btn-light btn-active-light-primary" title="Lihat rekap" aria-label="Lihat rekap shift"><i class="ki-outline ki-eye fs-5"></i></a>')
+            ->addColumn('action', fn (Shift $s) => '<a href="'.e(route('pos.shifts.show', $s)).'" class="btn btn-icon btn-sm btn-light btn-active-light-primary" title="Lihat rekap" aria-label="Lihat rekap shift"><i class="ki-outline ki-eye fs-5"></i></a>')
             ->rawColumns(['opened', 'status_badge', 'sales', 'actual', 'difference', 'action'])
             ->toJson();
     }
@@ -155,7 +155,7 @@ class ShiftController extends Controller
         $diff = (int) $shift->cash_difference;
         $message = $diff === 0
             ? 'Shift ditutup. Kas sesuai.'
-            : 'Shift ditutup. Selisih kas ' . ($diff > 0 ? '+' : '') . PosBadge::rupiah($diff) . '.';
+            : 'Shift ditutup. Selisih kas '.($diff > 0 ? '+' : '').PosBadge::rupiah($diff).'.';
 
         if ($request->expectsJson()) {
             return response()->json([

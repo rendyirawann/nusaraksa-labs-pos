@@ -33,15 +33,15 @@ class PlanController extends Controller
             ->withCount(['tenants' => fn ($q) => $q->withTrashed()]);
 
         return DataTables::eloquent($query)
-            ->addColumn('plan', fn (Plan $p) => '<div class="fw-semibold text-gray-900">' . e($p->name)
-                . ($p->is_featured ? ' <span class="badge badge-light-warning ms-1">Unggulan</span>' : '') . '</div>'
-                . '<div class="text-muted fs-7"><span class="pos-num">' . e($p->code) . '</span>' . ($p->tagline ? ' &middot; ' . e($p->tagline) : '') . '</div>')
-            ->addColumn('price', fn (Plan $p) => $p->is_contact_only ? '<span class="badge badge-light-info">Hubungi kami</span>' : '<span class="fw-semibold">' . PosBadge::rupiah($p->price_monthly) . '</span>')
-            ->addColumn('quota', fn (Plan $p) => '<div>' . ($p->max_users ? e($p->max_users) . ' staf' : 'Staf tanpa batas') . '</div><div class="text-muted fs-7">' . ($p->max_products ? e(number_format($p->max_products, 0, ',', '.')) . ' produk' : 'Produk tanpa batas') . '</div>')
+            ->addColumn('plan', fn (Plan $p) => '<div class="fw-semibold text-gray-900">'.e($p->name)
+                .($p->is_featured ? ' <span class="badge badge-light-warning ms-1">Unggulan</span>' : '').'</div>'
+                .'<div class="text-muted fs-7"><span class="pos-num">'.e($p->code).'</span>'.($p->tagline ? ' &middot; '.e($p->tagline) : '').'</div>')
+            ->addColumn('price', fn (Plan $p) => $p->is_contact_only ? '<span class="badge badge-light-info">Hubungi kami</span>' : '<span class="fw-semibold">'.PosBadge::rupiah($p->price_monthly).'</span>')
+            ->addColumn('quota', fn (Plan $p) => '<div>'.($p->max_users ? e($p->max_users).' staf' : 'Staf tanpa batas').'</div><div class="text-muted fs-7">'.($p->max_products ? e(number_format($p->max_products, 0, ',', '.')).' produk' : 'Produk tanpa batas').'</div>')
             ->addColumn('modules_list', function (Plan $p) use ($modules) {
                 $names = array_map(fn ($m) => $modules[$m] ?? $m, $p->modules ?? []);
 
-                return '<span class="badge badge-light-primary" title="' . e(implode(', ', $names)) . '">' . count($names) . ' modul</span>';
+                return '<span class="badge badge-light-primary" title="'.e(implode(', ', $names)).'">'.count($names).' modul</span>';
             })
             ->addColumn('status', fn (Plan $p) => view('backend.pos.partials.status-badge', ['active' => $p->is_active])->render())
             ->addColumn('action', fn (Plan $p) => view('backend.pos.partials.row-actions', [

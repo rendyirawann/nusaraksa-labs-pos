@@ -62,7 +62,7 @@ class ShiftService
                 'expected_cash' => $summary['expected_cash'],
                 'actual_cash' => $actualCash,
                 'cash_difference' => $actualCash - $summary['expected_cash'],
-                'notes' => trim(($shift->notes ? $shift->notes . "\n" : '') . (string) $notes) ?: null,
+                'notes' => trim(($shift->notes ? $shift->notes."\n" : '').(string) $notes) ?: null,
             ])->save();
 
             ActivityRecorder::log('shift', 'Menutup shift', [

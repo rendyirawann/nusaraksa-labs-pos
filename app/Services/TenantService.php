@@ -106,7 +106,7 @@ class TenantService
         $base = Str::upper(Str::substr(preg_replace('/[^A-Za-z0-9]/', '', Str::ascii($name)) ?: 'TOKO', 0, 6));
 
         do {
-            $code = $base . random_int(100, 999);
+            $code = $base.random_int(100, 999);
         } while (Tenant::withTrashed()->where('code', $code)->exists());
 
         return $code;
@@ -119,7 +119,7 @@ class TenantService
         $i = 1;
 
         while (User::where('username', $username)->exists()) {
-            $username = $base . '_' . $i++;
+            $username = $base.'_'.$i++;
         }
 
         return $username;
