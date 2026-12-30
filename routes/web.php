@@ -19,6 +19,7 @@ use App\Http\Controllers\Backend\UserManagement\UserController;
 // Public site
 use App\Http\Controllers\Frontend\LandingController;
 use App\Http\Controllers\Frontend\SeoController;
+use App\Http\Controllers\Frontend\SignupController;
 
 // Help / system
 use App\Http\Controllers\Backend\Help\LogActivityController;
@@ -35,7 +36,13 @@ Route::middleware('throttle:public')->group(function () {
     Route::get('/', [LandingController::class, 'index'])->name('home');
     Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
     Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+    Route::get('/daftar', [SignupController::class, 'create'])->name('signup');
 });
+
+// Pendaftaran toko: limiter form + honeypot/time-trap (+ Turnstile bila aktif).
+Route::post('/daftar', [SignupController::class, 'store'])
+    ->middleware(['guest', 'spam', 'throttle:form'])
+    ->name('signup.store');
 
 // Setiap grup memakai limiter sendiri yang dihitung per route (lihat AppServiceProvider).
 Route::middleware(['auth', 'forbid-banned-user', 'throttle:web'])->group(function () {

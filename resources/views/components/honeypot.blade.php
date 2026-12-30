@@ -1,4 +1,5 @@
 {{-- Anti-spam: honeypot + time-trap (+ Turnstile bila aktif). Pasang di dalam <form>. --}}
+@props(['errorClass' => 'text-danger fs-7 mt-2'])
 @php
     $spam = config('security.spam');
 @endphp
@@ -14,5 +15,5 @@
     @endonce
 @endif
 @error('form')
-    <div class="text-danger fs-7 mt-2" role="alert">{{ $message }}</div>
+    <div class="{{ $errorClass }}" role="alert">{{ $message }}</div>
 @enderror

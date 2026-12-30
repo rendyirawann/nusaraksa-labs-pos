@@ -13,7 +13,11 @@
     $pageTitle = trim($__env->yieldContent('title'));
     $fullTitle = $pageTitle !== '' ? $pageTitle . ' — ' . $brand['name'] : $brand['name'] . ' — ' . $brand['tagline'];
     $metaDescription = trim($__env->yieldContent('meta_description')) ?: $brand['description'];
+    // Canonical tanpa parameter pelacak (utm_*, gclid, fbclid, ref).
     $canonical = url()->current();
+    $robots = (app()->isProduction() || config('seo.index_non_production'))
+        ? (trim($__env->yieldContent('robots')) ?: $brand['robots'])
+        : 'noindex, nofollow';
 @endphp
 
 <meta charset="utf-8" />
@@ -27,7 +31,7 @@
 <meta name="author" content="{{ $brand['author'] }}" />
 <meta name="application-name" content="{{ $brand['name'] }}" />
 <meta name="apple-mobile-web-app-title" content="{{ $brand['short_name'] }}" />
-<meta name="robots" content="{{ $brand['robots'] }}" />
+<meta name="robots" content="{{ $robots }}" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="canonical" href="{{ $canonical }}" />
 

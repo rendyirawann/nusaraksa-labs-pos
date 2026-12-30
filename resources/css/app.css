@@ -1,11 +1,84 @@
+/*
+ * Situs publik Nusaraksa Labs POS (landing & pendaftaran).
+ * Panel admin TIDAK memakai file ini; admin memakai Metronic + public/assets/css/pos.css.
+ */
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@source '../views/site/**/*.blade.php';
+@source '../views/layouts/site.blade.php';
+@source '../views/components/site/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-laut: #0E6B66;
+    --color-laut-dark: #0A4F4B;
+    --color-laut-deep: #08403D;
+    --color-laut-soft: #E3F0EE;
+    --color-kunyit: #E3A72F;
+    --color-kunyit-soft: #FBF1DC;
+    --color-paper: #F7F5F1;
+    --color-ink: #1C1B19;
+    --color-ink-2: #57534E;
+    --color-muted: #8A857D;
+    --color-line: #E7E3DC;
+    --color-clay: #F4E4DC;
+    --color-clay-ink: #8C3B1E;
+    --color-sage: #E6ECDF;
+    --color-sage-ink: #46603A;
+    --color-slate-soft: #E4E8F0;
+    --color-slate-ink: #3B4C6B;
+
+    --radius-card: 1.25rem;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { @apply bg-paper text-ink antialiased; font-feature-settings: 'ss01'; }
+    ::selection { background: var(--color-kunyit); color: var(--color-ink); }
+    :focus-visible { outline: 2px solid var(--color-kunyit); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
+    p { text-wrap: pretty; }
+}
+
+@layer components {
+    .container-site { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-150 active:translate-y-px; min-height: 46px; }
+    .btn-kunyit { @apply bg-kunyit text-ink hover:bg-[#d69a22]; }
+    .btn-laut { @apply bg-laut text-white hover:bg-laut-dark; }
+    .btn-ghost-light { @apply text-white ring-1 ring-white/30 hover:bg-white/10; }
+    .btn-ghost { @apply text-ink ring-1 ring-line hover:bg-white; }
+
+    /* Tepi struk bergerigi, dipakai sebagai pemisah section & ujung struk. */
+    .zigzag-bottom { --z: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; padding-bottom: var(--z); }
+    .zigzag-top { --z: 10px; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; padding-top: var(--z); }
+
+    /* Tekstur titik halus untuk section berwarna. */
+    .dot-grid { background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px); background-size: 22px 22px; }
+    .dot-grid-ink { background-image: radial-gradient(rgb(28 27 25 / 0.07) 1px, transparent 1.2px); background-size: 22px 22px; }
+
+    .num-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+
+    .card-lift { @apply transition-transform duration-200; }
+    .card-lift:hover { transform: translateY(-2px); }
+
+    .faq summary { list-style: none; cursor: pointer; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .2s ease; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Satu animasi masuk untuk hero saja. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+.rise-delay { animation-delay: .12s; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise { animation: none; }
+    .card-lift:hover { transform: none; }
 }

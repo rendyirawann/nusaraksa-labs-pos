@@ -29,6 +29,6 @@ class EnsureTenantHasAccess
             return response()->json(['status' => 'error', 'message' => $message], 402);
         }
 
-        return redirect()->route('store.billing.index')->with('warning', $message);
+        return redirect()->route('pos.billing.index')->with('warning', $message);
     }
 }
