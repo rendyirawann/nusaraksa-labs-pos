@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use App\Models\Setting;
-use App\Services\BrandingService;
 use Illuminate\Support\Str;
 
 /**
@@ -32,32 +31,37 @@ class Brand
     public static function compute(): array
     {
         $settings = self::settings();
-        $name = self::clean($settings['site_name'] ?? null) ?: config('app.name', 'StarterTemp');
+        $name = self::clean($settings['site_name'] ?? null) ?: config('app.name', 'Nusaraksa Labs POS');
+        $files = (array) config('brand.files');
 
         return [
             'name' => $name,
-            'short_name' => self::clean($settings['site_short_name'] ?? null) ?: Str::limit($name, 12, ''),
-            'tagline' => self::clean($settings['site_tagline'] ?? null) ?: 'Modern Admin Dashboard',
-            'description' => self::clean($settings['site_description'] ?? null)
-                ?: $name . ' — panel administrasi modern untuk mengelola pengguna, hak akses, dan operasional aplikasi.',
-            'keywords' => self::clean($settings['site_keywords'] ?? null) ?: Str::lower($name) . ', admin panel, dashboard',
-            'author' => self::clean($settings['site_author'] ?? null) ?: 'Rendy Irawan',
-            'robots' => self::clean($settings['seo_robots'] ?? null) ?: 'noindex, nofollow',
+            'short_name' => self::clean($settings['site_short_name'] ?? null) ?: 'Nusaraksa POS',
+            'tagline' => self::clean($settings['site_tagline'] ?? null) ?: 'Kasir cloud untuk kafe, resto, dan toko',
+            'description' => self::clean($settings['site_description'] ?? null) ?: (string) config('seo.description'),
+            'keywords' => self::clean($settings['site_keywords'] ?? null) ?: (string) config('seo.keywords'),
+            'author' => self::clean($settings['site_author'] ?? null) ?: (string) config('seo.author'),
+            'robots' => self::clean($settings['seo_robots'] ?? null) ?: 'index, follow',
             'twitter' => self::clean($settings['seo_twitter_handle'] ?? null),
             'google_verification' => self::clean($settings['seo_google_verification'] ?? null),
             'theme_color' => self::color($settings['site_theme_color'] ?? null),
-            'initials' => Str::upper(Str::substr(preg_replace('/[^\p{L}\p{N}]/u', '', $name) ?: 'A', 0, 2)),
+            'initials' => 'NP',
 
-            'logo_url' => self::assetUrl($settings['site_logo'] ?? null, 'assets/media/branding/logo-mark.svg'),
-            'favicon_url' => self::assetUrl($settings['site_favicon'] ?? null, 'assets/media/branding/favicon.ico'),
-            'favicon_png_url' => self::publicUrl('assets/media/branding/favicon-32.png'),
-            'apple_icon_url' => self::publicUrl('assets/media/branding/apple-touch-icon.png'),
-            'manifest_url' => self::publicUrl('assets/media/branding/site.webmanifest'),
-            'og_image_url' => self::assetUrl($settings['site_og_image'] ?? null, 'assets/media/branding/og-image.png'),
+            // Logo & favicon kurasi ada di public/ (lihat config/brand.php). Unggahan
+            // dari menu Pengaturan menimpa nilai default ini.
+            'logo_url' => self::assetUrl($settings['site_logo'] ?? null, $files['logo_icon']),
+            'logo_full_url' => self::publicUrl($files['logo']),
+            'logo_light_url' => self::publicUrl($files['logo_light']),
+            'favicon_url' => self::assetUrl($settings['site_favicon'] ?? null, $files['favicon']),
+            'favicon_svg_url' => self::publicUrl($files['favicon_svg']),
+            'favicon_png_url' => self::publicUrl($files['favicon_png']),
+            'apple_icon_url' => self::publicUrl($files['apple_touch_icon']),
+            'manifest_url' => self::publicUrl($files['manifest']),
+            'og_image_url' => self::assetUrl($settings['site_og_image'] ?? null, $files['og_image']),
 
-            'owner' => self::clean($settings['footer_owner'] ?? null) ?: 'Rendy Irawan',
-            'github' => self::url($settings['footer_github'] ?? null) ?: 'https://github.com/rendyirawann',
-            'linkedin' => self::url($settings['footer_linkedin'] ?? null) ?: 'https://linkedin.com/in/rendyirawann',
+            'owner' => self::clean($settings['footer_owner'] ?? null) ?: 'Nusaraksa Labs',
+            'github' => self::url($settings['footer_github'] ?? null),
+            'linkedin' => self::url($settings['footer_linkedin'] ?? null),
             'font' => self::clean($settings['site_font'] ?? null) ?: 'Plus Jakarta Sans',
         ];
     }
@@ -112,15 +116,16 @@ class Brand
         return self::publicUrl($fallback);
     }
 
-    /** asset() for a generated file, degrading to the shipped default logo. */
+    /**
+     * URL aset di public/ dengan cache busting (?v=filemtime), sehingga favicon
+     * lama yang tersimpan di cache browser ikut terganti.
+     */
     private static function publicUrl(string $path): string
     {
-        if (is_file(public_path($path))) {
-            return asset($path);
-        }
+        $path = ltrim($path, '/');
+        $file = public_path($path);
 
-        // Generated assets have not been built yet (php artisan app:branding).
-        return asset('assets/media/logos/base-logo.png');
+        return asset($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
     }
 
     private static function clean(?string $value): ?string
@@ -151,12 +156,6 @@ class Brand
             return $value;
         }
 
-        try {
-            return app(BrandingService::class)->palette(
-                self::clean(self::settings()['site_name'] ?? null) ?: config('app.name', 'App')
-            )['primary'];
-        } catch (\Throwable) {
-            return '#4f46e5';
-        }
+        return (string) config('brand.colors.primary', '#0E6B66');
     }
 }

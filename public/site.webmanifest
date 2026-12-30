@@ -1,0 +1,29 @@
+{
+  "name": "Nusaraksa Labs POS",
+  "short_name": "Nusaraksa POS",
+  "description": "Pesanan, dapur, stok, shift kasir, dan laporan penjualan dalam satu sistem. Bisa dipakai di browser dan aplikasi Android.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "id",
+  "theme_color": "#0E6B66",
+  "background_color": "#F7F5F1",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

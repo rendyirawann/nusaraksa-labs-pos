@@ -11,18 +11,18 @@ return new class extends Migration
      */
     private function defaults(): array
     {
-        $appName = config('app.name', 'StarterTemp');
+        $appName = config('app.name', 'Nusaraksa Labs POS');
 
         return [
-            'site_short_name' => \Illuminate\Support\Str::limit($appName, 12, ''),
-            'site_tagline' => 'Modern Admin Dashboard',
-            'site_description' => $appName . ' — panel administrasi modern untuk mengelola pengguna, hak akses, dan operasional aplikasi Anda.',
-            'site_keywords' => strtolower($appName) . ', admin panel, dashboard, manajemen pengguna, laravel',
+            'site_short_name' => 'Nusaraksa POS',
+            'site_tagline' => 'Kasir cloud untuk kafe, resto, dan toko',
+            'site_description' => (string) config('app.description'),
+            'site_keywords' => (string) config('seo.keywords'),
             'site_author' => 'Rendy Irawan',
-            'site_favicon' => 'assets/media/branding/favicon.ico',
-            'site_og_image' => 'assets/media/branding/og-image.png',
-            'site_theme_color' => '#4f46e5',
-            'seo_robots' => 'noindex, nofollow',
+            'site_favicon' => '',
+            'site_og_image' => '',
+            'site_theme_color' => '#0E6B66',
+            'seo_robots' => 'index, follow',
             'seo_twitter_handle' => '',
             'seo_google_verification' => '',
             // Self-service registration is off by default on an admin panel.

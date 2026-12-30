@@ -1,17 +1,25 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "nusaraksa-labs/nusaraksa-labs-pos",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Nusaraksa Labs POS: aplikasi kasir cloud multi-tenant untuk kafe, resto, dan toko (Laravel 12, PostgreSQL, API untuk aplikasi Flutter).",
+    "keywords": [
+        "pos",
+        "kasir",
+        "laravel",
+        "saas",
+        "umkm"
+    ],
+    "license": "proprietary",
     "require": {
         "php": "^8.2",
         "cybercog/laravel-ban": "^4.10",
+        "darkaonline/l5-swagger": "^12.0",
         "jenssegers/agent": "^2.6",
         "laravel/framework": "^12.0",
         "laravel/octane": "^2.13",
         "laravel/reverb": "^1.0",
+        "laravel/sanctum": "^4.5",
         "laravel/socialite": "^5.27",
         "laravel/tinker": "^2.10.1",
         "midtrans/midtrans-php": "^2.6",
@@ -26,6 +34,8 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.16",
+        "laravel/boost": "^2.10",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.41",

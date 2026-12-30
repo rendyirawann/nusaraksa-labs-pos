@@ -76,7 +76,7 @@
                                 <div class="mb-6">
                                     <label class="form-label fw-semibold" for="site_name">Nama Aplikasi <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-solid" id="site_name"
-                                        name="site_name" value="{{ $value('site_name', 'StarterTemp') }}" required
+                                        name="site_name" value="{{ $value('site_name', config('app.name')) }}" required
                                         maxlength="60" />
                                     <div class="form-text">Dipakai di judul halaman, navbar, footer, dan meta tag.</div>
                                 </div>
@@ -104,7 +104,7 @@
                                 <h3 class="card-title fw-bold fs-5">Logo &amp; Favicon</h3>
                                 <div class="card-toolbar">
                                     <button type="button" class="btn btn-sm btn-light-primary" id="regen-branding">
-                                        <i class="ki-outline ki-magic-wand fs-5 me-1"></i>Generate dari nama
+                                        <i class="ki-outline ki-arrows-circle fs-5 me-1"></i>Pakai logo bawaan
                                     </button>
                                 </div>
                             </div>
@@ -476,15 +476,15 @@
                     var run = function () { document.getElementById('branding-form').submit(); };
 
                     if (!window.Swal) {
-                        if (window.confirm('Buat ulang logo, favicon dan OG image dari nama aplikasi? Perubahan nama yang belum disimpan tidak ikut terpakai.')) {
+                        if (window.confirm('Kembalikan logo, favicon, dan OG image ke bawaan?')) {
                             run();
                         }
                         return;
                     }
 
                     Swal.fire({
-                        title: 'Generate ulang branding?',
-                        text: 'Logo, favicon dan OG image akan dibuat ulang dari nama aplikasi yang tersimpan. Simpan dulu perubahan nama bila ada.',
+                        title: 'Kembalikan logo bawaan?',
+                        text: 'Logo, favicon, dan OG image yang diunggah akan dilepas dan diganti berkas bawaan.',
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonText: 'Ya, generate',

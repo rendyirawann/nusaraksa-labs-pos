@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Backend\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
-use App\Services\BrandingService;
 use App\Support\ActivityRecorder;
 use App\Support\Brand;
 use Illuminate\Http\RedirectResponse;
@@ -110,29 +109,34 @@ class SettingController extends Controller
             ->with('success', 'Pengaturan berhasil diperbarui.');
     }
 
-    /** Rebuild the logo/favicon/OG artwork from the current application name. */
-    public function regenerateBranding(Request $request, BrandingService $branding): RedirectResponse
+    /**
+     * Kembalikan logo, favicon, dan OG image ke berkas merek bawaan di public/.
+     *
+     * Dulu tombol ini membuat ulang logo bergaya tile gradien dari nama aplikasi.
+     * Sekarang logo kurasi (config/brand.php) yang dipakai, jadi tombol ini cukup
+     * menghapus unggahan kustom agar default kembali tampil.
+     */
+    public function regenerateBranding(Request $request): RedirectResponse
     {
-        $name = Setting::get('site_name', config('app.name', 'App'));
-        $assets = $branding->generate($name);
+        $old = [
+            'site_logo' => Setting::get('site_logo'),
+            'site_favicon' => Setting::get('site_favicon'),
+            'site_og_image' => Setting::get('site_og_image'),
+        ];
 
-        Setting::set('site_logo', $assets['logo']);
-        Setting::set('site_favicon', $assets['favicon']);
-        Setting::set('site_og_image', $assets['og_image']);
-        Setting::set('site_theme_color', $assets['theme_color']);
+        foreach (array_keys($old) as $key) {
+            Setting::set($key, '');
+        }
+        Setting::set('site_theme_color', (string) config('brand.colors.primary'));
 
         Setting::clearCache();
         Brand::flush();
 
-        ActivityRecorder::log(
-            'pengaturan aplikasi',
-            'Membuat ulang logo & favicon dari nama aplikasi "' . $name . '"',
-            ['new' => $assets],
-        );
+        ActivityRecorder::log('pengaturan aplikasi', 'Mengembalikan logo & favicon ke bawaan', ['old' => $old]);
 
         return redirect()
             ->route('settings.index')
-            ->with('success', 'Logo, favicon dan OG image berhasil dibuat ulang dari nama aplikasi.');
+            ->with('success', 'Logo, favicon, dan OG image dikembalikan ke bawaan.');
     }
 
     /**

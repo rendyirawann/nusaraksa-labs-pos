@@ -13,7 +13,10 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Nusaraksa Labs POS'),
+
+    // Deskripsi singkat aplikasi, dipakai untuk meta description, OG, dan manifest.
+    'description' => env('APP_DESCRIPTION', 'Aplikasi kasir cloud untuk kafe, resto, dan toko: pesanan, dapur, stok, shift kasir, dan laporan penjualan dalam satu sistem.'),
 
     /*
     |--------------------------------------------------------------------------
@@ -78,11 +81,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'id'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'id_ID'),
 
     /*
     |--------------------------------------------------------------------------
