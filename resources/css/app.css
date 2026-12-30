@@ -1,28 +1,43 @@
 /*
  * Situs publik Nusaraksa Labs POS (landing & pendaftaran).
  * Panel admin TIDAK memakai file ini; admin memakai Metronic + public/assets/css/pos.css.
+ *
+ * Tema: warna netral & tint adalah variabel CSS yang ditimpa di `.dark`, jadi
+ * utilitas seperti bg-paper / text-ink otomatis ikut tema. Warna brand
+ * (laut, kunyit, night) TETAP sama di kedua tema.
  */
 @import 'tailwindcss';
 
 @source '../views/site/**/*.blade.php';
 @source '../views/layouts/site.blade.php';
 @source '../views/components/site/**/*.blade.php';
+@source '../views/partials/site-theme-switch.blade.php';
 @source '../js/**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+    /* Brand: tetap di kedua tema. */
     --color-laut: #0E6B66;
     --color-laut-dark: #0A4F4B;
     --color-laut-deep: #08403D;
-    --color-laut-soft: #E3F0EE;
+    --color-laut-bright: #5FB3AC;
     --color-kunyit: #E3A72F;
-    --color-kunyit-soft: #FBF1DC;
+    --color-night: #141B1A;
+    --color-on-kunyit: #1C1B19;
+
+    /* Netral & tint: ditimpa di .dark. */
     --color-paper: #F7F5F1;
+    --color-surface: #FFFFFF;
     --color-ink: #1C1B19;
     --color-ink-2: #57534E;
     --color-muted: #8A857D;
     --color-line: #E7E3DC;
+    --color-laut-soft: #E3F0EE;
+    --color-kunyit-soft: #FBF1DC;
+    --color-kunyit-ink: #8A5A0B;
     --color-clay: #F4E4DC;
     --color-clay-ink: #8C3B1E;
     --color-sage: #E6ECDF;
@@ -31,38 +46,61 @@
     --color-slate-ink: #3B4C6B;
 
     --radius-card: 1.25rem;
+
+    --animate-bob: bob 5s ease-in-out infinite;
+    --animate-bob-slow: bob 7s ease-in-out infinite;
+}
+
+.dark {
+    --color-paper: #0F1615;
+    --color-surface: #16201F;
+    --color-ink: #ECE9E3;
+    --color-ink-2: #B5B0A7;
+    --color-muted: #8E8A82;
+    --color-line: #2A3433;
+    --color-laut-soft: #12302E;
+    --color-kunyit-soft: #2E2614;
+    --color-kunyit-ink: #F0C870;
+    --color-clay: #2F211C;
+    --color-clay-ink: #E7A88C;
+    --color-sage: #1F2A1C;
+    --color-sage-ink: #A9C79A;
+    --color-slate-soft: #1C2230;
+    --color-slate-ink: #A8B6D4;
+    color-scheme: dark;
 }
 
 @layer base {
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { @apply bg-paper text-ink antialiased; font-feature-settings: 'ss01'; }
-    ::selection { background: var(--color-kunyit); color: var(--color-ink); }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { @apply bg-paper text-ink antialiased; font-feature-settings: 'ss01'; transition: background-color .25s ease, color .25s ease; }
+    ::selection { background: var(--color-kunyit); color: var(--color-on-kunyit); }
     :focus-visible { outline: 2px solid var(--color-kunyit); outline-offset: 3px; border-radius: 6px; }
     h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
     p { text-wrap: pretty; }
 }
 
 @layer components {
-    .container-site { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+    /* Fluid: ikut lebar layar, dibatasi 1400px supaya baris teks tetap nyaman dibaca. */
+    .container-site { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10; }
 
-    .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-150 active:translate-y-px; min-height: 46px; }
-    .btn-kunyit { @apply bg-kunyit text-ink hover:bg-[#d69a22]; }
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-[background-color,color,transform,box-shadow] duration-150 active:translate-y-px; min-height: 46px; }
+    .btn-kunyit { @apply bg-kunyit text-on-kunyit hover:bg-[#d69a22]; }
     .btn-laut { @apply bg-laut text-white hover:bg-laut-dark; }
     .btn-ghost-light { @apply text-white ring-1 ring-white/30 hover:bg-white/10; }
-    .btn-ghost { @apply text-ink ring-1 ring-line hover:bg-white; }
+    .btn-ghost { @apply text-ink ring-1 ring-line hover:bg-surface; }
 
-    /* Tepi struk bergerigi, dipakai sebagai pemisah section & ujung struk. */
+    /* Tepi struk bergerigi. */
     .zigzag-bottom { --z: 10px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; padding-bottom: var(--z); }
     .zigzag-top { --z: 10px; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%; padding-top: var(--z); }
 
-    /* Tekstur titik halus untuk section berwarna. */
     .dot-grid { background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px); background-size: 22px 22px; }
-    .dot-grid-ink { background-image: radial-gradient(rgb(28 27 25 / 0.07) 1px, transparent 1.2px); background-size: 22px 22px; }
+    .dot-grid-ink { background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1.2px); background-size: 22px 22px; }
 
     .num-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
 
     .card-lift { @apply transition-transform duration-200; }
-    .card-lift:hover { transform: translateY(-2px); }
+    .card-lift:hover { transform: translateY(-3px); }
 
     .faq summary { list-style: none; cursor: pointer; }
     .faq summary::-webkit-details-marker { display: none; }
@@ -70,15 +108,55 @@
     .faq-icon { transition: transform .2s ease; }
 
     .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Badge melayang di sekitar ilustrasi. */
+    .float-badge { @apply absolute z-10 flex items-center gap-2.5 rounded-2xl bg-surface px-3.5 py-2.5 text-[13px] font-medium text-ink ring-1 ring-line; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45); }
+    .float-badge__icon { @apply inline-flex size-8 shrink-0 items-center justify-center rounded-xl; }
+
+    /* Saklar tema tiga posisi. */
+    .theme-switch { @apply inline-flex items-center gap-0.5 rounded-full p-1 ring-1; }
+    .theme-switch button { @apply inline-flex size-8 items-center justify-center rounded-full opacity-70 transition hover:opacity-100; }
+    .theme-switch button[aria-pressed='true'] { @apply opacity-100; background: rgb(255 255 255 / 0.16); }
+
+    /* Tombol melayang kanan bawah. */
+    .fab { @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[transform,opacity,background-color] duration-200; box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.5); }
 }
 
-/* Satu animasi masuk untuk hero saja. */
+/* --- Animasi (semua dimatikan bila pengguna memilih reduced motion) --- */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px) scaleY(.8); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px) scaleY(1.1); } }
+@keyframes receipt-out { 0%, 15% { transform: translateY(64px); } 75%, 100% { transform: translateY(0); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.2); opacity: 0; } }
+
 .rise { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
 .rise-delay { animation-delay: .12s; }
+.bob { animation: var(--animate-bob); }
+.bob-slow { animation: var(--animate-bob-slow); }
+.bob-d1 { animation-delay: -1.2s; }
+.bob-d2 { animation-delay: -2.6s; }
+.bob-d3 { animation-delay: -3.8s; }
+.steam { animation: steam 2.6s ease-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.steam-d1 { animation-delay: .8s; }
+.steam-d2 { animation-delay: 1.6s; }
+.receipt-out { animation: receipt-out 5s cubic-bezier(.4, 0, .2, 1) infinite alternate; }
+.blink { animation: blink 1.6s ease-in-out infinite; }
+.marquee { animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.ping-soft::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; animation: ping-soft 1.8s ease-out infinite; }
+
+/* Muncul saat discroll. Hanya disembunyikan bila JS aktif (html.js). */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .reveal-d1 { transition-delay: .08s; }
+.js .reveal-d2 { transition-delay: .16s; }
+.js .reveal-d3 { transition-delay: .24s; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .rise { animation: none; }
+    .rise, .bob, .bob-slow, .steam, .receipt-out, .blink, .marquee, .ping-soft::after { animation: none !important; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
     .card-lift:hover { transform: none; }
 }
